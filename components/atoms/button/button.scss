@@ -51,6 +51,7 @@
   color: var(--bs-dark);
   box-shadow: none;
   padding-inline-start: var(--btn-icon-circle-rest-padding-start);
+  text-align: start;
   transition: background-color 0.3s ease-out, border-color 0.3s ease-out;
 
   @include icon-circle-active {

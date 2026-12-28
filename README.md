@@ -2,7 +2,7 @@
 
 # Vartheme BS5 Educare
 [![pipeline status](https://git.drupalcode.org/project/vartheme_bs5_educare/badges/1.0.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5_educare/-/pipelines)
-[![Vartheme BS5 Educare](https://img.shields.io/badge/Vartheme%20BS5%20Educare-1.0.0--alpha2-0d6efc?labelColor=001d38&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5_educare/-/pipelines?ref=1.0.0-alpha2)
+[![Vartheme BS5 Educare](https://img.shields.io/gitlab/v/tag/project%2Fvartheme_bs5_educare?gitlab_url=https%3A%2F%2Fgit.drupalcode.org&filter=1.0.*&sort=semver&label=Vartheme%20BS5%20Educare&labelColor=001d38&color=0d6efc&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5_educare/-/tags)
 
 > **1.1.x is the Drupal 12 line** (`1.1.x-dev`, no release yet). It supports Drupal 12 only. Drupal 11 sites update to 1.0.x first, upgrade to Drupal 12, then move to 1.1.x.
 

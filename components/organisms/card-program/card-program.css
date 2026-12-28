@@ -49,6 +49,11 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .card-program__cols {
+    padding-inline-start: 0.75rem;
+  }
+}
 .card-program__col {
   color: var(--bs-body-color);
   font-size: 1.25rem;
