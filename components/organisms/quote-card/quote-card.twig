@@ -71,7 +71,8 @@
 
 {# Logic: stretched link — only rendered when enabled and a URL is set. #}
 {% set use_stretched_link = stretched_link and (link_url is not empty) %}
-{% set link_accessible_label = (author_name|default(description))|striptags|trim %}
+{# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+{% set link_accessible_label = { '#markup': (author_name|default(description))|striptags|trim }|render %}
 {% set link_attributes = create_attribute().setAttribute('aria-label', link_accessible_label) %}
 
 {# Logic: merge card classes as arrays. #}

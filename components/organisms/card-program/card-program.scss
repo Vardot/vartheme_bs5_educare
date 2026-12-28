@@ -52,6 +52,11 @@
     }
   }
 
+  // On phones the columns start under the title, not under its line.
+  @include media-breakpoint-down(md) {
+    &__cols { padding-inline-start: #{$spacer * 0.75}; }
+  }
+
   &__col {
     // 1.25rem body text; natural width, spaced by the columns gap.
     font-size: #{$spacer * 1.25};

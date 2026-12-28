@@ -243,7 +243,7 @@
     {{ include('vartheme_bs5_educare:link', {
       url: link_url,
       target: link_target,
-      attributes: create_attribute().setAttribute('aria-label', title|striptags|trim),
+      attributes: create_attribute().setAttribute('aria-label', { '#markup': title|striptags|trim }|render),
       content: '',
       link_utility_classes: ['stretched-link'],
     }) }}
