@@ -54,3 +54,5 @@ Feature: Educare theme - The site renders through the theme without errors
       And I wait until the page is loaded
      Then "i.bi" should be attached
       And "i.bi:not([aria-hidden='true'], [aria-hidden='true'] *)" should have a count of 0
+      And "a.bi" should be attached
+      And "a.bi:not([aria-label])" should have a count of 0
