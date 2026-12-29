@@ -72,7 +72,7 @@ Use this component when you need a quote card that can:
 ```twig
 {% embed 'vartheme_bs5_educare:quote-card' with {
   icon_image: { src: '/path/to/quote-mark.svg', alt: '', width: 40, height: 40 },
-  icon_alignment: 'start',
+  icon_alignment: 'me-auto',
   background_color: 'bg-dark',
   padded: true,
   box_shadow: 'shadow-sm',
