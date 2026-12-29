@@ -32,7 +32,8 @@ Use this component when you need a reusable card that can:
 
 ### Content
 
-- `heading_text` (required): card heading; always rendered as an `<h3>`; defaults to `This is your card title`
+- `heading_text` (required): card heading; defaults to `This is your card title`
+- `heading_level`: heading tag, `h1` to `h6`; defaults to `h3`
 - `text`: short supporting text under the heading (supports multiline)
 
 ### Layout
@@ -134,7 +135,6 @@ The template builds these named attribute objects internally, and accepts the sa
 
 ## Notes
 
-- The heading is always rendered as an `<h3>`.
 - `content_vertical` only applies to the `image-left` and `image-right` (horizontal) layouts; `media_ratio` only applies to the top/bottom (vertical) layouts and is ignored when set to `auto`.
 - A button is shown only when `url`, `button_label`, and a valid `button_variant` are all provided; the button is rendered through the `vartheme_bs5_educare:button` component at `btn-sm`.
 - If `url` is provided without `button_label`, the whole card becomes clickable via a Bootstrap `stretched-link` and the card gains `position-relative`.

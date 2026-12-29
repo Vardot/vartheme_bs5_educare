@@ -1,62 +1,56 @@
 # Figure
 
-A semantic `<figure>` wrapper for an image with an optional caption.
+A statistic in large type, with an optional suffix and a short label, on a colored background.
 
 ## Bootstrap reference
 
-> [Bootstrap 5.3 — Figures](https://getbootstrap.com/docs/5.3/content/figures/)
+> [Bootstrap 5.3 — Display headings](https://getbootstrap.com/docs/5.3/content/typography/#display-headings)
 
 ## What it does
 
-Use this component when you need a figure element that can:
+Use this component when you need to:
 
-- wrap image content in a `<figure class="figure">` element
-- render an optional `<figcaption class="figure-caption">` caption
-- accept extra Bootstrap utility or custom classes
+- show one number that stands out, such as "120+" students
+- count the number up when it scrolls into view
 
 ## Files
 
 - `figure.component.yml` — component schema and props
 - `figure.twig` — component template
+- `figure.js` — counts the number up from 0
 - `README.md` — usage notes and examples
 
 ## Props overview
 
 ### Content
 
-- `image`: the image content placed inside the figure
-- `caption`: the figure caption content (rendered only when provided)
+- `number` (required): the number
+- `suffix`: a character shown after the number; defaults to `+`
+- `description` (required): a short label below the number
 
 ### Appearance
 
-- `figure_utility_classes`: array of extra utility classes merged onto the `figure` element
-
-## Slots
-
-- `image` — the image content
-- `caption` — the figure caption content
+- `background_color`: Bootstrap background utility of the card
+- `number_size`: `display-1` to `display-6`; defaults to `display-1`
+- `number_color`, `suffix_color`, `description_color`: Bootstrap text color utilities
+- `description_size`: `fs-1` to `fs-6`; defaults to `fs-6`
 
 ## Available attributes
 
-- `attributes` — HTML attributes for the `<figure>` element (the `figure` class is added by the template)
+- `attributes` — HTML attributes for the root element
+- `content_attributes` — HTML attributes for the wrapper with the vertical line
 
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_educare:figure' with {
-  figure_utility_classes: ['text-center']
+{% include 'vartheme_bs5_educare:figure' with {
+  number: '120',
+  suffix: '+',
+  description: 'Degree programs',
+  background_color: 'bg-primary'
 } only %}
-  {% block image %}
-    <img src="/path/to/image.jpg" class="figure-img img-fluid rounded" alt="Descriptive alt text">
-  {% endblock %}
-
-  {% block caption %}
-    A caption describing the image.
-  {% endblock %}
-{% endembed %}
 ```
 
 ## Notes
 
-- The `figure` class is always applied and `figure_utility_classes` are merged in as an array.
-- The caption block/variable is optional; when empty no `<figcaption>` is rendered.
+- Without JavaScript, or when the visitor prefers reduced motion, the final number shows at once.
