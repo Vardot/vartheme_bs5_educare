@@ -161,7 +161,7 @@
 {% endif %}
 {% set content_attributes = content_attributes.addClass(content_classes) %}
 
-{% set title_classes = ['card-dated-vertical__title', 'mb-0'] %}
+{% set title_classes = ['card-dated-vertical__title', 'mb-0', 'text-break'] %}
 {% if title_size is not empty %}
   {% set title_classes = title_classes|merge([title_size]) %}
 {% endif %}
