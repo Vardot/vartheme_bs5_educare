@@ -34,7 +34,7 @@
   inset: 0;
 }
 
-[dir="rtl"] .card-dated-vertical__icon-fill {
+:where([dir="rtl"]) .card-dated-vertical__icon-fill {
   transform: translateX(100%);
 }
 
@@ -47,7 +47,7 @@
   line-height: 1;
 }
 
-[dir="rtl"] .card-dated-vertical__icon-glyph {
+:where([dir="rtl"]) .card-dated-vertical__icon-glyph {
   transform: rotate(45deg);
 }
 

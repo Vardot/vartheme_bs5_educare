@@ -17,18 +17,16 @@
 .nav-menu .nav-link__underline {
   position: absolute;
   bottom: 0;
-  left: 50%;
   width: 100%;
   height: 0.125rem;
   transition: transform 0.35s ease;
   transform: translateX(-50%) scaleX(0);
   transform-origin: center;
   background: var(--bs-accent);
+  inset-inline-start: 50%;
 }
 
-[dir="rtl"] .nav-menu .nav-link__underline {
-  right: 50%;
-  left: auto;
+:where([dir="rtl"]) .nav-menu .nav-link__underline {
   transform: translateX(50%) scaleX(0);
 }
 
@@ -37,8 +35,8 @@
   transform: translateX(-50%) scaleX(1);
 }
 
-[dir="rtl"] .nav-menu .nav-link:hover .nav-link__underline,
-[dir="rtl"] .nav-menu .nav-link.is-active .nav-link__underline {
+:where([dir="rtl"]) .nav-menu .nav-link:hover .nav-link__underline,
+:where([dir="rtl"]) .nav-menu .nav-link.is-active .nav-link__underline {
   transform: translateX(50%) scaleX(1);
 }
 
@@ -63,7 +61,7 @@
   transform: rotate(180deg);
 }
 
-[dir="rtl"] .nav-menu .nav-link.is-active .nav-link__chevron {
+:where([dir="rtl"]) .nav-menu .nav-link.is-active .nav-link__chevron {
   transform: rotate(-180deg);
 }
 
@@ -156,7 +154,7 @@ header[role="banner"] .nav-menu .nav-link::before {
     transform: translateX(-50%) scaleX(0);
   }
 
-  [dir="rtl"] header[role="banner"] .nav-menu .nav-link.is-active:not(:hover) .nav-link__underline {
+  :where([dir="rtl"]) header[role="banner"] .nav-menu .nav-link.is-active:not(:hover) .nav-link__underline {
     transform: translateX(50%) scaleX(0);
   }
 
@@ -168,7 +166,7 @@ header[role="banner"] .nav-menu .nav-link::before {
     transform: translateX(-50%) scaleX(1);
   }
 
-  [dir="rtl"] header[role="banner"] .nav-menu .nav-item.active > .nav-link .nav-link__underline {
+  :where([dir="rtl"]) header[role="banner"] .nav-menu .nav-item.active > .nav-link .nav-link__underline {
     transform: translateX(50%) scaleX(1);
   }
 }

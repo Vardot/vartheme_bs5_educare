@@ -322,7 +322,7 @@
           {% endif %}
           {{ content_slot }}
           {% if not has_content_slot and canvas_is_preview|default(false) %}
-            <div{{ content_placeholder_attributes }}>Drop content here</div>
+            <div{{ content_placeholder_attributes }}>{{ 'Drop content here'|t }}</div>
           {% endif %}
         </div>
       </div>

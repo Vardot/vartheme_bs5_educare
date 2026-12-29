@@ -101,6 +101,12 @@
     transform: rotate(0deg);
   }
 
+  // The arrow points along the reading direction.
+  [dir="rtl"] &__arrow-icon path {
+    transform: scaleX(-1);
+    transform-origin: center;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     &__card,
     &__arrow-bg,

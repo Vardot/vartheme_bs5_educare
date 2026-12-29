@@ -97,8 +97,8 @@
 {# Logic: date — parse ISO 8601 string into display parts. #}
 {% set has_date = date is not empty %}
 {% if has_date %}
-  {% set date_day_display = date|date('d') %}
-  {% set date_month_display = date|date('M')|upper %}
+  {% set date_day_display = date|date('U')|format_date('custom', 'd') %}
+  {% set date_month_display = date|date('U')|format_date('custom', 'M')|upper %}
 {% endif %}
 
 {% set use_stretched_link = stretched_link and (link_url is not empty) %}
