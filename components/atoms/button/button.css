@@ -32,10 +32,10 @@
   position: relative;
   overflow: hidden;
   padding-inline-start: var(--btn-icon-circle-rest-padding-start);
-  text-align: start;
   transition:
     background-color 0.3s ease-out,
     border-color 0.3s ease-out;
+  text-align: start;
   color: var(--bs-dark);
   border-color: transparent;
   background-color: transparent;

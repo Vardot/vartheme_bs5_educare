@@ -28,7 +28,7 @@ Shows one pane of content at a time, with Bootstrap tabs or pills. Each **Tab It
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_educare:tabs' with { shape: 'pills' } only %}
+{% embed 'vartheme_bs5_educare:tabs' only %}
   {% block items %}
     {{ include('vartheme_bs5_educare:tab-item', { title: 'Opening hours' }, with_context: false) }}
     {{ include('vartheme_bs5_educare:tab-item', { title: 'Getting here' }, with_context: false) }}

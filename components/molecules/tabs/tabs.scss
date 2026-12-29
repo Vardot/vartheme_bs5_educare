@@ -1,9 +1,9 @@
 // @file
 // Vartheme BS5 Educare Tabs component.
 //
-// Bootstrap draws the tabs and the pills. This file colors the open tab, keeps
-// the names readable on every background, and shows all panes in the Drupal
-// Canvas editor and without JavaScript.
+// Bootstrap draws the tabs and the pills. This file gives the pills their frame,
+// colors the open tab, keeps the names readable on every background, and shows
+// all panes in the Drupal Canvas editor and without JavaScript.
 
 @import "../../defaults";
 
@@ -42,8 +42,6 @@ $tabs-colors: map-merge(
 .bg-body-secondary,
 .bg-secondary,
 .bg-tertiary,
-.bg-accent,
-.bg-warning,
 .bg-info,
 .bg-light,
 .bg-primary-subtle,
@@ -55,6 +53,12 @@ $tabs-colors: map-merge(
 .bg-light-subtle,
 .bg-dark-subtle {
   @include tabs-on-background(var(--bs-link-hover-color));
+}
+
+// Orange like the open pill, so the pill is dark here.
+.bg-accent,
+.bg-warning {
+  @include tabs-on-background(var(--bs-link-hover-color), $dark, $white);
 }
 
 // The dark backgrounds of the Section component.
@@ -84,12 +88,35 @@ $tabs-colors: map-merge(
     // Body text, because the emphasis color turns white on a dark section.
     --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
     --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
-    --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-primary)));
-    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{color-contrast($primary)}));
+    --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-accent)));
+    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{$dark}));
+  }
+
+  > .nav > .nav-item > .nav-link {
+    --bs-nav-link-padding-x: #{$spacer * 1.5};
+    --bs-nav-link-padding-y: 0.575rem;
+
+    font-weight: $font-weight-semibold;
+    line-height: 1.35;
+    text-transform: capitalize;
+  }
+
+  > .nav-pills {
+    --bs-nav-link-hover-color: var(--bs-body-color);
+    --bs-nav-pills-border-radius: #{$border-radius-pill};
+
+    width: fit-content;
+    padding: $spacer * 0.25;
+    border: $border-width solid $border-color;
+    border-radius: $border-radius-xxl;
+
+    > .nav-item > .nav-link:not(.active):hover {
+      background-color: var(--bs-secondary-bg-subtle);
+    }
   }
 
   > .nav > .nav-item > .disabled {
-    opacity: $btn-disabled-opacity;
+    opacity: 0.5;
   }
 
   // A second ring, because Bootstrap's blue one cannot be seen on a dark or blue
