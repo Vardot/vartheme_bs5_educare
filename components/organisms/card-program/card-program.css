@@ -56,6 +56,6 @@
 }
 
 .card-program__col {
-  color: var(--bs-body-color);
+  color: inherit;
   font-size: 1.25rem;
 }
