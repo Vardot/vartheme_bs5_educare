@@ -29,17 +29,13 @@
   width: 100%;
   padding: var(--bs-accordion-btn-padding-y) var(--bs-accordion-btn-padding-x);
   transition: var(--bs-accordion-transition);
-  text-align: left;
+  text-align: start;
   color: var(--bs-accordion-btn-color);
   border: 0;
   border-radius: 0;
   background-color: var(--bs-accordion-btn-bg);
   font-size: 1.125rem;
   overflow-anchor: none;
-}
-
-[dir="rtl"] .accordion-button {
-  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,17 +59,12 @@
   flex-shrink: 0;
   width: var(--bs-accordion-btn-icon-width);
   height: var(--bs-accordion-btn-icon-width);
-  margin-left: auto;
+  margin-inline-start: auto;
   content: "";
   transition: var(--bs-accordion-btn-icon-transition);
   background-image: var(--bs-accordion-btn-icon);
   background-repeat: no-repeat;
   background-size: var(--bs-accordion-btn-icon-width);
-}
-
-[dir="rtl"] .accordion-button::after {
-  margin-right: auto;
-  margin-left: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,17 +198,12 @@
 .accordion .accordion-button__line {
   position: absolute;
   top: 50%;
-  left: 0;
   width: 0;
   height: 0.125rem;
   transition: width var(--accordion-block-hover-duration) var(--accordion-block-hover-easing);
   transform: translateY(-50%);
   background: var(--bs-secondary-color);
-}
-
-[dir="rtl"] .accordion .accordion-button__line {
-  right: 0;
-  left: auto;
+  inset-inline-start: 0;
 }
 
 .accordion .accordion-button__title {
@@ -280,7 +266,7 @@
   inset: 0;
 }
 
-[dir="rtl"] .accordion .accordion-button__action-bg {
+:where([dir="rtl"]) .accordion .accordion-button__action-bg {
   transform: translateX(100%);
 }
 
@@ -301,16 +287,14 @@
 .accordion .accordion-button__toggle-icon-v {
   position: absolute;
   top: 50%;
-  left: 50%;
   transform: translate(-50%, -50%);
   border-radius: 0.0625rem;
   background: var(--bs-dark);
+  inset-inline-start: 50%;
 }
 
-[dir="rtl"] .accordion .accordion-button__toggle-icon-h,
-[dir="rtl"] .accordion .accordion-button__toggle-icon-v {
-  right: 50%;
-  left: auto;
+:where([dir="rtl"]) .accordion .accordion-button__toggle-icon-h,
+:where([dir="rtl"]) .accordion .accordion-button__toggle-icon-v {
   transform: translate(50%, -50%);
 }
 
@@ -329,7 +313,7 @@
   transform: translate(-50%, -50%) scaleY(0);
 }
 
-[dir="rtl"] .accordion .accordion-button:not(.collapsed) .accordion-button__toggle-icon-v {
+:where([dir="rtl"]) .accordion .accordion-button:not(.collapsed) .accordion-button__toggle-icon-v {
   transform: translate(50%, -50%) scaleY(0);
 }
 

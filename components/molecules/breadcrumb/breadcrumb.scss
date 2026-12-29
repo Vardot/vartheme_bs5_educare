@@ -60,7 +60,7 @@ $breadcrumb-padding-x: 0.0625rem;
   content: quote("\F285");
 }
 [dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-  content: quote("\F285");
+  content: quote("\F284");
 }
 
 // Close the trail with a separator after the last item.
@@ -79,6 +79,10 @@ $breadcrumb-padding-x: 0.0625rem;
   font-weight: 500;
   content: quote("\F285");
   padding-inline-start: $breadcrumb-item-padding-x;
+}
+
+[dir="rtl"] .breadcrumb-item:last-child:not(.active)::after {
+  content: quote("\F284");
 }
 
 @if $enable-dark-mode {

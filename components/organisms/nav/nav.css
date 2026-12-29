@@ -8,17 +8,12 @@
   position: absolute;
   z-index: 1;
   top: 100%;
-  left: 0;
   overflow: hidden;
   width: 100%;
   min-width: var(--bs-dropdown-min-width, 10rem);
   height: 0;
   pointer-events: none;
-}
-
-[dir="rtl"] .nav .nav-item.dropdown .field-image-background {
-  right: 0;
-  left: auto;
+  inset-inline-start: 0;
 }
 
 .nav .nav-item.dropdown .field-image-background img {

@@ -14,11 +14,6 @@
   header .navbar-toggler {
     position: absolute;
     top: var(--bs-gutter-y, 0);
-    right: 0;
-  }
-
-  [dir="rtl"] header .navbar-toggler {
-    right: auto;
-    left: 0;
+    inset-inline-end: 0;
   }
 }

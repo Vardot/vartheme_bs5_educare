@@ -29,6 +29,15 @@ The footer Copy link runs through htmx `hx-on`, which uses eval. A site that ena
 
 `logo-email.png` is `logo.svg` as a 99×30 PNG, for HTML emails. Many email clients (Gmail, Outlook) do not show SVG images, so a PNG is needed there. It keeps the site logo's displayed size because the email template sets no width on the logo. Educare points the Easy Email Theme logo at it.
 
+## Right-to-left languages
+Pages follow the direction of their language. Add a language such as Arabic at
+Configuration > Regional and language > Languages, and its pages are drawn from right to left:
+layout, spacing, arrows, sliders and tabs, with an Arabic font. There is nothing to switch on in
+the theme. Place the core "Language switcher" block to let visitors change the language.
+
+In custom SCSS write left and right as usual. The build turns them into the start and end of the
+text, and mirrors what is left. Put `/* rtl:ignore */` before a declaration that must not turn.
+
 ## Learn More
 
 - [Issue #3607229](https://www.drupal.org/project/vartheme_bs5_educare/issues/3607229)
