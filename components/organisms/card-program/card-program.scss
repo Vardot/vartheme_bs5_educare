@@ -60,6 +60,6 @@
   &__col {
     // 1.25rem body text; natural width, spaced by the columns gap.
     font-size: #{$spacer * 1.25};
-    color: var(--bs-body-color);
+    color: inherit;
   }
 }

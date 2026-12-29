@@ -141,6 +141,12 @@ a {
   --bs-emphasis-color-rgb: #{to-rgb($black)};
 }
 
+// Secondary is a light color, so the text on its tint takes the body color.
+.alert-secondary,
+.list-group-item-secondary {
+  --bs-secondary-text-emphasis: var(--bs-body-color);
+}
+
 // Header menu uses Bootstrap 5.3 navbar + navbar-expand-xl + navbar-toggler
 // (the wrapper lives in templates/menu/menu--main.html.twig). At xl+ the
 // items render inline horizontally; below xl they stack inside the

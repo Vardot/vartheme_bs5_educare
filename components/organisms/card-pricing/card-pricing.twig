@@ -58,6 +58,11 @@
  # placed under an h4 could not be given an h5 and skipped a level. #}
 {% set heading_tag = 'h' ~ (heading_level in [1, 2, 3, 4, 5, 6] ? heading_level : 3) %}
 {% set button_variant_class = button_variant|default(is_promoted ? 'btn-secondary' : 'btn-primary') %}
+{% set button_outline = false %}
+{% if button_variant_class|slice(0, 12) == 'btn-outline-' %}
+  {% set button_variant_class = 'btn-' ~ button_variant_class|slice(12) %}
+  {% set button_outline = true %}
+{% endif %}
 {% set badge_variant = is_promoted ? 'text-bg-primary' : 'text-bg-secondary' %}
 {% set features_wrapper_class = show_divider ? 'border-top pt-3 mb-4' : 'mb-4' %}
 
@@ -162,6 +167,7 @@
           href: button_href_value,
           label: button_label_value,
           variant: button_variant_class,
+          outline: button_outline,
           size: 'btn-sm',
           target: btn_target,
         }, with_context: false) }}
