@@ -15,7 +15,7 @@
     shape: {
       name: 'Shape',
       control: 'select',
-      defaultValue: 'tabs',
+      defaultValue: 'pills',
       options: {
         Tabs: 'tabs',
         Pills: 'pills',
@@ -67,7 +67,7 @@
 {% story Default with {
   name: 'Default',
   args: {
-    shape: 'tabs',
+    shape: 'pills',
     active_bg: 'default',
     border_color: 'default',
   },
@@ -94,10 +94,10 @@
   }, with_context: false) }}
 {% endstory %}
 
-{% story Pills with {
-  name: 'Pills',
+{% story Line with {
+  name: 'Tabs on a line',
   args: {
-    shape: 'pills',
+    shape: 'tabs',
     active_bg: 'default',
     border_color: 'default',
   },
@@ -157,7 +157,7 @@
 {% story ManyTabs with {
   name: 'Many tabs',
   args: {
-    shape: 'tabs',
+    shape: 'pills',
     active_bg: 'default',
     border_color: 'default',
   },
@@ -208,7 +208,7 @@
 {% story DarkBackground with {
   name: 'On a dark background',
   args: {
-    shape: 'tabs',
+    shape: 'pills',
     active_bg: 'default',
     border_color: 'default',
   },
@@ -240,7 +240,7 @@
 {% story PlainLinks with {
   name: 'Plain links, without panes',
   args: {
-    shape: 'tabs',
+    shape: 'pills',
     active_bg: 'default',
     border_color: 'default',
   },

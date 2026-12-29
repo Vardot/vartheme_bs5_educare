@@ -27,7 +27,7 @@ Shows one pane of content at a time, with Bootstrap tabs or pills. The names are
 
 ## Props overview
 
-- `shape`: `tabs` or `pills`; defaults to `tabs`
+- `shape`: `tabs` or `pills`; defaults to `pills`
 - `active_bg`: fill of the open tab: `default`, `primary`, `secondary`, `tertiary`, `accent`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `black` or `white`; defaults to `default`
 - `border_color`: line under the tabs and frame of the open tab: `default` or `border-` with one of the colors above; defaults to `default`. Pills have no line.
 
@@ -45,7 +45,7 @@ Shows one pane of content at a time, with Bootstrap tabs or pills. The names are
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_educare:tabs' with { shape: 'pills' } only %}
+{% embed 'vartheme_bs5_educare:tabs' only %}
   {% block items %}
     {{ include('vartheme_bs5_educare:tab-item', { title: 'Opening hours' }, with_context: false) }}
     {{ include('vartheme_bs5_educare:tab-item', { title: 'Getting here' }, with_context: false) }}

@@ -7,7 +7,7 @@
  * the same position.
  *
  * Available properties:
- * - shape: Shape of the tabs. (tabs | pills) Defaults to `tabs`.
+ * - shape: Shape of the tabs. (tabs | pills) Defaults to `pills`.
  * - active_bg: Fill of the open tab. (default | primary | secondary | tertiary
  *              | accent | success | danger | warning | info | light | dark
  *              | black | white) Defaults to `default`.
@@ -40,7 +40,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set shape = shape|default('tabs') %}
+{% set shape = shape|default('pills') %}
 {% set active_bg = active_bg|default('default') %}
 {% set border_color = border_color|default('default') %}
 

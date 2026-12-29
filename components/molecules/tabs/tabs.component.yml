@@ -8,16 +8,16 @@ props:
     shape:
       type: string
       title: Shape
-      description: Tabs on a line, or rounded pills.
+      description: Rounded pills in a frame, or tabs on a line.
       enum:
         - tabs
         - pills
       meta:enum:
         tabs: Tabs
         pills: Pills
-      default: tabs
+      default: pills
       examples:
-        - tabs
+        - pills
     active_bg:
       type: string
       title: Active tab color
