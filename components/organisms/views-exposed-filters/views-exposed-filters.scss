@@ -23,8 +23,6 @@
   --views-exposed-filters-input-bg: var(--bs-white); // White field surface, distinct from the warm page bg.
   --views-exposed-filters-input-border: var(--bs-border-color);
   --views-exposed-filters-input-radius: var(--bs-border-radius-sm);
-  --views-exposed-filters-input-focus-color: var(--bs-primary);
-  --views-exposed-filters-input-focus-ring: #{rgba($primary, 0.15)};
 
   display: flex;
   flex-wrap: wrap;
@@ -159,9 +157,7 @@
     }
 
     &:focus {
-      border-color: var(--views-exposed-filters-input-focus-color);
-      outline: 0;
-      box-shadow: 0 0 0 #{$spacer * 0.2} var(--views-exposed-filters-input-focus-ring);
+      --views-exposed-filters-input-border: var(--bs-dark);
     }
   }
 
@@ -196,6 +192,10 @@
       color: var(--bs-dark);
       background: transparent;
       text-decoration: underline; // Visible AA hover/focus cue.
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 

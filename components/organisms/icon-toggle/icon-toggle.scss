@@ -71,7 +71,6 @@ $icon-toggle-bar-page-padding: $spacer;
   // Focus stays visible through the focus ring below, not a background.
   --icon-toggle-button-bg-hover: transparent;
   --icon-toggle-button-radius: #{$border-radius-pill};
-  --icon-toggle-focus-ring: #{$focus-ring-width} solid var(--bs-focus-ring-color);
   --icon-toggle-transition: #{$transition-base};
   --icon-toggle-panel-bg: var(--bs-body-bg);
   --icon-toggle-panel-border: var(--bs-border-color);
@@ -147,11 +146,6 @@ $icon-toggle-bar-page-padding: $spacer;
     &:hover,
     &:focus {
       background: var(--icon-toggle-button-bg-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--icon-toggle-focus-ring);
-      outline-offset: #{$spacer * 0.125};
     }
   }
 
@@ -362,11 +356,6 @@ $icon-toggle-bar-page-padding: $spacer;
     &:hover,
     &:focus {
       background: var(--icon-toggle-button-bg-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--icon-toggle-focus-ring);
-      outline-offset: #{$spacer * 0.125};
     }
   }
 

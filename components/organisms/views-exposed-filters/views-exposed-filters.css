@@ -8,8 +8,6 @@
   --views-exposed-filters-input-bg: var(--bs-white);
   --views-exposed-filters-input-border: var(--bs-border-color);
   --views-exposed-filters-input-radius: var(--bs-border-radius-sm);
-  --views-exposed-filters-input-focus-color: var(--bs-primary);
-  --views-exposed-filters-input-focus-ring: rgba(13, 110, 253, 0.15);
 
   display: flex;
   flex-wrap: wrap;
@@ -183,9 +181,7 @@
 .views-exposed-form.bef-exposed-form .form-select:focus,
 .views-exposed-form.bef-exposed-form input[type="text"]:focus,
 .views-exposed-form.bef-exposed-form select:focus {
-  border-color: var(--views-exposed-filters-input-focus-color);
-  outline: 0;
-  box-shadow: 0 0 0 0.2rem var(--views-exposed-filters-input-focus-ring);
+  --views-exposed-filters-input-border: var(--bs-dark);
 }
 
 .views-exposed-filters .views-exposed-form .form-actions,
@@ -222,6 +218,13 @@
   text-decoration: underline;
   color: var(--bs-dark);
   background: transparent;
+}
+
+.views-exposed-filters .views-exposed-form .form-submit:focus-visible,
+.views-exposed-form.bef-exposed-form .form-submit:focus-visible {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
 }
 
 .views-exposed-filters .views-exposed-form [id*="edit-reset"],
