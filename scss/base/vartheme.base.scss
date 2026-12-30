@@ -193,6 +193,42 @@ header[role="banner"] .navbar-toggler {
   }
 }
 
+// A language switcher in the header row stands at the end of its line: the same
+// line where there is room, the next one where the menu leaves none.
+header[role="banner"] .block-language {
+  margin-inline-start: auto;
+}
+
+@include media-breakpoint-up(xl) {
+  // Keeps the even spacing of the row beside the auto margin above.
+  header[role="banner"] .block:has(.navbar) {
+    margin-inline: auto;
+  }
+}
+
+// From md to xl it stands before the search and menu buttons; the menu button
+// stays last.
+@include media-breakpoint-between(md, xl) {
+  header[role="banner"] .block:has(.navbar) {
+    order: 1;
+  }
+
+  header[role="banner"] .block:has(.navbar) ~ .block-language {
+    margin-inline-end: $spacer * 2.5;
+  }
+}
+
+// Below md it takes the line under the logo and the two buttons.
+@include media-breakpoint-down(md) {
+  header[role="banner"] .block:has(.navbar) ~ .block-language {
+    flex: 1 0 100%;
+
+    .language-switcher {
+      justify-content: flex-end;
+    }
+  }
+}
+
 // Header menu link styling.
 header[role="banner"] .nav-link {
   position: relative;

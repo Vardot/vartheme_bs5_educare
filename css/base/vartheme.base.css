@@ -138,6 +138,36 @@ header[role="banner"] .navbar-toggler:focus:not(:focus-visible) {
   }
 }
 
+header[role="banner"] .block-language {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 1200px) {
+  header[role="banner"] .block:has(.navbar) {
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  header[role="banner"] .block:has(.navbar) {
+    order: 1;
+  }
+
+  header[role="banner"] .block:has(.navbar) ~ .block-language {
+    margin-inline-end: 2.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  header[role="banner"] .block:has(.navbar) ~ .block-language {
+    flex: 1 0 100%;
+  }
+
+  header[role="banner"] .block:has(.navbar) ~ .block-language .language-switcher {
+    justify-content: flex-end;
+  }
+}
+
 header[role="banner"] .nav-link {
   position: relative;
   padding: 0.625rem 0;
