@@ -48,6 +48,7 @@ module.exports = {
     'organisms/quote-card/quote-card': ['./components/organisms/quote-card/quote-card.scss'],
     'organisms/card-action-text/card-action-text': ['./components/organisms/card-action-text/card-action-text.scss'],
     'organisms/card-dated-vertical/card-dated-vertical': ['./components/organisms/card-dated-vertical/card-dated-vertical.scss'],
+    'organisms/cta/cta': ['./components/organisms/cta/cta.scss'],
     'organisms/media-banner/media-banner': ['./components/organisms/media-banner/media-banner.scss'],
     'organisms/heroslider/heroslider': ['./components/organisms/heroslider/heroslider.scss'],
     'organisms/media-hero-slide/media-hero-slide': ['./components/organisms/media-hero-slide/media-hero-slide.scss'],
