@@ -18,6 +18,11 @@ $breadcrumb-padding-x: 0.0625rem;
 // parent, so `.breadcrumb-item { color: … }` alone only reaches the
 // non-linked (active/current) item, which has no <a> to override it.
 .breadcrumb {
+  // The gutter of the first section reaches over it, so its links need to be
+  // on top to be clicked.
+  position: relative;
+  z-index: 3;
+
   .breadcrumb-item {
     color: $subtle-text;
     font-weight: $font-weight-semibold;
