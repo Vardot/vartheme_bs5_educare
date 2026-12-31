@@ -73,7 +73,7 @@
  # The vertical layout is a column, where `justify-content` would move the
  # items along the block axis instead, so it is left to the existing rules. #}
 {% set classes = orientation == 'horizontal'
-  ? classes|merge(['justify-content-' ~ alignment])
+  ? classes|merge(['flex-wrap', 'justify-content-' ~ alignment])
   : classes %}
 {# Beside a text, the links stay above its section. #}
 {% set classes = classes|merge(placement == 'rail-end' ? ['z-3'] : []) %}
