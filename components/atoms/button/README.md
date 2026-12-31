@@ -48,7 +48,7 @@ Use this component when you need a reusable button that can:
 - `variant` (required): Bootstrap button style — `btn-primary`, `btn-secondary`, `btn-success`, `btn-danger`, `btn-warning`, `btn-info`, `btn-light`, `btn-dark`, `btn-link`; defaults to `btn-primary`
 - `outline`: use the outline variant (`btn-outline-*`); not applied to `btn-link` — `true` / `false`; defaults to `false`
 - `size` (required): button size — `btn-md`, `btn-sm`, `btn-lg`; defaults to `btn`
-- `radius`: border-radius utility — `rounded`, `rounded-0`, `rounded-1`, `rounded-2`, `rounded-3`, `rounded-4`, `rounded-pill`; defaults to `rounded`
+- `radius`: border-radius utility — `rounded`, `rounded-0`, `rounded-1`, `rounded-2`, `rounded-3`, `rounded-4`, `rounded-pill`; defaults to `rounded-pill`
 - `full_width`: make the button full width with `w-100` — `true` / `false`; defaults to `false`
 
 ### Link
@@ -109,7 +109,7 @@ The template exposes named attribute objects you can pass in to add classes or a
   label: 'Read more',
   variant: 'btn-primary',
   size: 'btn-md',
-  radius: 'rounded'
+  radius: 'rounded-pill'
 } only %}
 ```
 
