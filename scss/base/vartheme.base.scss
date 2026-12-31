@@ -180,22 +180,6 @@ body.user-logged-in {
   }
 }
 
-// Title case is an English style; other languages keep their own spelling.
-h1:where(:lang(en)),
-.h1:where(:lang(en)),
-h2:where(:lang(en)),
-.h2:where(:lang(en)),
-h3:where(:lang(en)),
-.h3:where(:lang(en)),
-h4:where(:lang(en)),
-.h4:where(:lang(en)),
-h5:where(:lang(en)),
-.h5:where(:lang(en)),
-h6:where(:lang(en)),
-.h6:where(:lang(en)) {
-  text-transform: capitalize;
-}
-
 // A quote: the Blockquote component, and smaller one written in the editor.
 .blockquote,
 blockquote:not([class]) {
@@ -892,13 +876,6 @@ footer.footer {
     border-top: var(--bs-border-width) solid var(--bs-border-color);
     opacity: 1;
   }
-}
-
-// Programs listing H1: semibold + sentence-case (opt out of the global
-// heading capitalize so the page title reads as authored).
-.programs-listing__title {
-  font-weight: $font-weight-semibold;
-  text-transform: none;
 }
 
 // Programs listing top band (desktop): lift the study-level pill toggle out of
