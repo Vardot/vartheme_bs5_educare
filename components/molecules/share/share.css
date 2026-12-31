@@ -4,15 +4,15 @@
   --webshare-gap: 0.5rem;
   --webshare-heading-gap: 1rem;
   --webshare-button-bg: var(--bs-secondary-bg-subtle);
-  --webshare-button-bg-hover: var(--bs-primary-bg-subtle);
-  --webshare-button-bg-active: var(--bs-primary-border-subtle);
+  --webshare-button-bg-hover: var(--bs-accent);
+  --webshare-button-bg-active: var(--bs-accent);
   --webshare-button-color: var(--bs-body-color);
   --webshare-button-radius: 50rem;
   --webshare-button-shadow: none;
   --webshare-heading-color: var(--bs-body-color);
   --webshare-heading-font: var(--bs-body-font-family);
-  --webshare-heading-font-size: 1.125rem;
-  --webshare-heading-font-weight: 700;
+  --webshare-heading-font-size: 1rem;
+  --webshare-heading-font-weight: 400;
   --webshare-heading-line-height: 1.5;
   --webshare-transition: all 0.2s ease-in-out;
   --webshare-rail-top: 6rem;
@@ -125,11 +125,13 @@
 }
 
 .webshare__item > a:hover,
-.webshare__item > a:focus,
+.webshare__item > a:focus-visible,
 .webshare__item > button:hover,
-.webshare__item > button:focus,
+.webshare__item > button:focus-visible,
 .webshare__item > span:hover,
-.webshare__item > span:focus {
+.webshare__item > span:focus-visible {
+  --webshare-icon-color: var(--bs-body-color);
+
   text-decoration: none;
   background: var(--webshare-button-bg-hover);
 }
@@ -202,7 +204,9 @@
 }
 
 .webshare__native-button:hover,
-.webshare__native-button:focus {
+.webshare__native-button:focus-visible {
+  --webshare-icon-color: var(--bs-body-color);
+
   text-decoration: none;
   background: var(--webshare-button-bg-hover);
 }

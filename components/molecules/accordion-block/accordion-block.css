@@ -1,13 +1,13 @@
 .accordion {
   --bs-accordion-color: var(--bs-body-color);
-  --bs-accordion-bg: #fefbf8;
+  --bs-accordion-bg: transparent;
   --bs-accordion-transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, border-radius 0.15s ease;
   --bs-accordion-border-color: var(--bs-border-color);
   --bs-accordion-border-width: 0;
   --bs-accordion-border-radius: 0.125rem;
   --bs-accordion-inner-border-radius: calc(var(--bs-border-radius) - (var(--bs-border-width)));
-  --bs-accordion-btn-padding-x: 0.9375rem;
-  --bs-accordion-btn-padding-y: 0.9375rem;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.5rem;
   --bs-accordion-btn-color: var(--bs-body-color);
   --bs-accordion-btn-bg: var(--bs-accordion-bg);
   --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23050833%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
@@ -16,10 +16,10 @@
   --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
   --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27none%27 stroke=%27%23050833%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpath d=%27m2 5 6 6 6-6%27/%3e%3c/svg%3e");
   --bs-accordion-btn-focus-box-shadow: none;
-  --bs-accordion-body-padding-x: 0.9375rem;
-  --bs-accordion-body-padding-y: 0.9375rem;
-  --bs-accordion-active-color: var(--bs-dark);
-  --bs-accordion-active-bg: #fefbf8;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-active-color: var(--bs-body-color);
+  --bs-accordion-active-bg: transparent;
 }
 
 .accordion-button {
@@ -152,34 +152,30 @@
 }
 
 .accordion {
-  --accordion-block-item-bg: #fefbf8;
-  --accordion-block-toggle-bg: #f8f3ed;
+  --accordion-block-toggle-bg: var(--bs-secondary-bg-subtle);
   --accordion-block-hover-duration: 0.35s;
   --accordion-block-hover-easing: ease;
-}
-
-.accordion .accordion-item {
-  margin-block-start: 1.25rem;
-}
-
-.accordion .accordion-item:first-of-type {
-  margin-block-start: 0;
 }
 
 .accordion .accordion-button {
   position: relative;
   text-align: start;
-  color: var(--bs-dark);
-  background-color: var(--accordion-block-item-bg);
-  box-shadow: none;
-  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .accordion .accordion-button {
+    font-size: 1.125rem;
+    padding-block: 1.5rem;
+  }
 }
 
 .accordion .accordion-button,
 .accordion .accordion-button.collapsed,
 .accordion .accordion-button:not(.collapsed) {
-  color: var(--bs-dark);
-  background-color: var(--accordion-block-item-bg);
   box-shadow: none;
 }
 
@@ -187,23 +183,21 @@
   display: none;
 }
 
-.accordion .accordion-button:hover,
-.accordion .accordion-button:focus,
-.accordion .accordion-button:active {
-  color: var(--bs-dark);
-  background-color: var(--accordion-block-item-bg);
-  box-shadow: none;
-}
-
 .accordion .accordion-button__line {
   position: absolute;
   top: 50%;
   width: 0;
-  height: 0.125rem;
+  height: 0.0625rem;
   transition: width var(--accordion-block-hover-duration) var(--accordion-block-hover-easing);
   transform: translateY(-50%);
   background: var(--bs-secondary-color);
   inset-inline-start: 0;
+}
+
+@media (min-width: 768px) {
+  .accordion .accordion-button__line {
+    height: 0.125rem;
+  }
 }
 
 .accordion .accordion-button__title {
@@ -289,7 +283,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 0.0625rem;
-  background: var(--bs-dark);
+  background: var(--bs-body-color);
   inset-inline-start: 50%;
 }
 
@@ -323,6 +317,20 @@
   .accordion .accordion-button__action-bg,
   .accordion .accordion-button__toggle-icon-v {
     transition: none;
+  }
+}
+
+.accordion-body {
+  color: var(--bs-secondary-color);
+}
+
+@media (min-width: 768px) {
+  .accordion-body {
+    padding: 0 2rem 2rem 0;
+  }
+
+  :where([dir="rtl"]) .accordion-body {
+    padding: 0 0 2rem 2rem;
   }
 }
 
