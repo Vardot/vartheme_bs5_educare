@@ -873,7 +873,6 @@ footer.footer .block-system-menu-blocksecondary .dropdown-item {
 
 footer.footer .block-system-menu-blocksecondary .nav-link.dropdown-toggle {
   margin-block-end: 1.5rem;
-  pointer-events: none;
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -1126,6 +1125,10 @@ footer.footer hr {
 .iti__selected-dial-code {
   order: 1;
   font-size: 0.875rem;
+}
+
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
 }
 
 .iti__arrow {
