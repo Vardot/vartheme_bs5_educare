@@ -20,11 +20,11 @@
 }
 
 .quote-card__description {
-  font-size: 1.265625rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
 .quote-card__author {
   opacity: 0.75;
-  font-size: 0.984375rem;
+  font-size: 0.875rem;
 }

@@ -3,7 +3,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
-  margin: 0 calc(-1.315rem - 0.78vw);
+  margin: 0 calc(-1.225rem - 0.9vw);
 }
 
 @media (min-width: 1200px) {
@@ -31,9 +31,18 @@
 
 .social-auth .auth-link {
   display: flex;
-  text-decoration: none;
   font-family: Roboto, sans-serif;
-  font-size: 1.125rem;
+  font-size: calc(1.03125rem + 0.125vw);
+}
+
+@media (min-width: 1200px) {
+  .social-auth .auth-link {
+    font-size: 1.125rem;
+  }
+}
+
+.social-auth .auth-link {
+  text-decoration: none;
   font-weight: 625;
   line-height: var(--bs-body-line-height);
 }

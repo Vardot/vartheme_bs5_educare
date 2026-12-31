@@ -3,9 +3,26 @@
 @import "../../defaults";
 
 .sdc-subtitle {
+  color: var(--bs-secondary-color);
+
   &__line {
     // Fixed 16px accent line for the short variant (line_size: sm).
     // Bootstrap $spacer = 1rem; the full-width variant uses flex-grow-1 instead.
     width: $spacer;
+  }
+
+  &__text {
+    font-family: inter, var(--bs-font-sans-serif);
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+
+    &.small {
+      font-size: 0.75rem;
+    }
+
+    // Arabic letters are joined: no space between them.
+    [dir="rtl"] & {
+      letter-spacing: normal;
+    }
   }
 }

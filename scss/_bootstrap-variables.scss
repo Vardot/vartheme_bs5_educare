@@ -4,6 +4,10 @@
 // https://getbootstrap.com/docs/5.3/customize/sass
 // https://github.com/twbs/bootstrap/blob/v5.3.2/scss/_variables.scss
 
+// On phones, a size above the one of the text shrinks: a large one the most.
+$rfs-base-value: 1rem;
+$rfs-factor: 4;
+
 @import "../node_modules/bootstrap/scss/functions";      // Bootstrap functions.
 @import "../node_modules/bootstrap/scss/mixins";         // Bootstrap mixins.
 
@@ -28,7 +32,7 @@ $font-family-monospace: 'DM Mono', monospace;
 
 // Override the default font size.
 $font-size-root: null;
-$font-size-base: 1.125rem; // Assumes the browser default, typically `16px`
+$font-size-base: 1rem; // Assumes the browser default, typically `16px`
 $font-size-sm: 0.875rem;
 $font-size-lg: 1.125rem;
 
@@ -43,26 +47,38 @@ $h4-font-size: 1.5rem;
 $h5-font-size: 1.125rem;
 $h6-font-size: 1rem;
 
+// The sizes of the text utilities: the last one is the small text.
+$font-sizes: (
+  1: $h1-font-size,
+  2: $h2-font-size,
+  3: $h3-font-size,
+  4: $h4-font-size,
+  5: $h5-font-size,
+  6: $font-size-sm
+);
+
 // Override the default display font sizes.
 $display-font-sizes: (
-  1: 4.525rem,
+  1: 3.375rem,
   2: 3rem,
   3: 2.375rem,
-  4: 1.75rem,
+  4: 1.625rem,
   5: 1.5rem,
-  6: 1.375rem
+  6: 1.375rem,
+  "hero": 4.125rem,
+  "numbers": 5rem
 );
 
 // Override the default headings.
 $headings-font-style: normal;
 $headings-font-weight: 600;
-$headings-line-height: 140%;
+$headings-line-height: 1.35;
 
 // Override the default display headings.
-$display-font-weight: 500;
+$display-font-weight: 600;
 
 // Override the default lead styling.
-$lead-font-weight: 500;
+$lead-font-weight: 400;
 
 // Dark navy — primary dark text (dark-text: #050833).
 $navy: #050833;
@@ -70,7 +86,8 @@ $navy-600: shade-color($navy, 0%);
 
 // Dark blue — dark section/footer backgrounds (dark-bg: #001E6B).
 // $dark drives Bootstrap's bg-dark/text-dark utilities and the dark theme color.
-$dark: #050833;
+$dark: #001E6B;
+$primary: $dark;
 
 // Warm white — body/page background (white-bg: #FEFBF8).
 $sky: #FEFBF8;
@@ -121,7 +138,7 @@ $accent-text-emphasis:    $lilac-600;   // #C5CADD  light-subtle-text
 
 // Override border colors (Bootstrap defaults differ).
 $border-color:            $stone-600;   // #E2E2E4  subtle-border
-$primary-border-subtle:   #0D6EFD;
+$primary-border-subtle:   $primary;
 $secondary-border-subtle: $lilac-600;   // #C5CADD
 
 // Override body text color and background to match this theme's color tokens.
@@ -133,6 +150,7 @@ $body-bg:    $sky-600;     // white-bg:   #FEFBF8
 $border-white: #FFFFFF;
 $light-text:   $stone-600;             // #E2E2E4  light-text
 $subtle-text:  #404456;                // #404456  dark-subtle-text
+$body-secondary-color: $subtle-text;
 $dark-border:  #404456;                // #404456  dark-border
 $accent-bg:    $lavender-600;          // #FF9A52  accent-bg
 
@@ -141,6 +159,10 @@ $gray: #212529;
 $gray-900: shade-color($gray, 0%);
 $body-tertiary-bg:    $gray-900;
 $body-tertiary-color: $gray-900;
+
+// The strongest text color, also on a colored background, is the one of the text.
+$body-emphasis-color: $navy-600;
+$color-contrast-dark: $navy-600;
 
 // Override border radius for all breakpoints.
 $border-radius-sm: 0.25rem;   // rounded-1
@@ -160,8 +182,8 @@ $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;
 
 // Override the color and decoration of links. Educare navy, not Bootstrap blue.
-$link-color: $dark;
-$link-hover-color: $dark;
+$link-color: $navy-600;
+$link-hover-color: $navy-600;
 $link-hover-decoration: none;
 
 // Override the default card variables.

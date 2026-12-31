@@ -121,7 +121,7 @@
 }
 
 .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content {
-  padding: calc(1.5rem + 3vw);
+  padding: calc(1.6875rem + 2.75vw);
 }
 
 @media (min-width: 1200px) {
@@ -135,7 +135,7 @@
   margin: 0;
   padding: 0;
   color: #fff;
-  font-size: calc(1.455rem + 2.46vw);
+  font-size: calc(1.575rem + 2.3vw);
 }
 
 @media (min-width: 1200px) {
@@ -148,7 +148,7 @@
 @media screen and (min-width: 576px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.455rem + 2.46vw);
+    font-size: calc(1.575rem + 2.3vw);
   }
 }
 
@@ -162,7 +162,7 @@
 @media screen and (min-width: 768px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(1.640625rem + 2.5625vw);
   }
 }
 
@@ -176,7 +176,7 @@
 @media screen and (min-width: 992px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(1.640625rem + 2.5625vw);
   }
 }
 
@@ -190,7 +190,7 @@
 @media screen and (min-width: 1200px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h2,
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content .field--name-node-title h3 {
-    font-size: calc(1.48125rem + 2.775vw);
+    font-size: calc(1.640625rem + 2.5625vw);
   }
 }
 
@@ -223,7 +223,7 @@
 
 @media screen and (max-width: 576px) {
   .varbase-heroslider-media .node--type-varbase-heroslider-media .hero-slide-content {
-    padding: calc(1.5rem + 3vw) calc(2.0625rem + 9.75vw);
+    padding: calc(1.6875rem + 2.75vw) calc(3.09375rem + 8.375vw);
   }
 }
 

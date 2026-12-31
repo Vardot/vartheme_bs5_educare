@@ -1,0 +1,25 @@
+@import "../../defaults"; // Global component defaults.
+
+// Long text: its headings are smaller than those of the page.
+.rich-text-block {
+  h2 {
+    @include font-size(map-get($display-font-sizes, 6));
+  }
+
+  h3 {
+    @include font-size($h5-font-size);
+  }
+
+  h4 {
+    @include font-size($h6-font-size);
+  }
+
+  :is(h2, h3, h4) {
+    margin-bottom: $spacer;
+    line-height: $headings-line-height;
+  }
+
+  :is(h2, h3, h4):not(:first-child) {
+    margin-top: $spacer * 2;
+  }
+}
