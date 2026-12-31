@@ -928,7 +928,7 @@ footer.footer {
 // Listing result summary ("Showing 1-12 of N"): small subtle text.
 .vb-result-summary {
   display: block;
-  margin-block-end: $spacer;
+  margin-block-end: $spacer * 2;
   color: $subtle-text;
   font-size: 0.875rem;
 }
