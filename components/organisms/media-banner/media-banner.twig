@@ -38,6 +38,9 @@
  #}
 {% set is_bg_edge2edge = bg_edge2edge ?? false %}
 
+{# Logic: stored banners can have the old value of the dark overlay. #}
+{% set overlay_bg_class = overlay_bg_class == 'gradient' ? 'bg-dark' : overlay_bg_class %}
+
 {# Logic: optional utility classes, only when set. #}
 {% set radius_class = radius != 'none' ? radius : '' %}
 
@@ -54,12 +57,6 @@
 {% set center_mode = banner_position == 'hero-center' %}
 {% set text_align_class = center_mode ? 'text-center' : 'text-start' %}
 {% set content_align_class = center_mode ? 'align-items-center' : 'align-items-start' %}
-
-{# Logic: the overlay is a color with an opacity, or the gradient. Centered
- # text needs the same shade everywhere, so it gets no clear side.
- #}
-{% set is_gradient = overlay_bg_class == 'gradient' %}
-{% set overlay_classes = is_gradient ? ['media-banner__overlay'] : [overlay_bg_class, overlay_opacity_class] %}
 
 {% set banner_spacing_classes = banner_height == 'large' ? ['py-5', 'py-lg-6'] : ['py-4', 'py-lg-5'] %}
 
@@ -90,7 +87,6 @@
   'overflow-hidden',
   'px-0',
   'text-bg-dark',
-  is_gradient and not center_mode ? 'media-banner--gradient' : '',
   vertical_align_class,
   is_bg_edge2edge ? 'bg-edge2edge' : '',
   padding_start != 'none' ? padding_start : '',
@@ -112,7 +108,9 @@
   'start-0',
   'w-100',
   'h-100',
-]|merge(overlay_classes)) %}
+  overlay_bg_class,
+  overlay_opacity_class,
+]) %}
 
 {% set container_attributes = create_attribute().addClass([
   container_class != 'none' ? container_class : '',
