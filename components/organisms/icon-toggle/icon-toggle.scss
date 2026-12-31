@@ -312,13 +312,16 @@ $icon-toggle-bar-page-padding: $spacer;
   }
 
   .icon-toggle__panel-inner {
+    position: relative;
     flex-direction: row;
     align-items: center;
     gap: var(--icon-toggle-bar-gap);
     height: var(--icon-toggle-bar-height);
     padding-block: var(--icon-toggle-bar-padding-block);
     padding-inline: var(--icon-toggle-bar-padding-inline);
-    overflow: hidden;
+    overflow: clip;
+    // Room for the focus ring of the search button.
+    overflow-clip-margin: 0.25rem;
     border-block-end: var(--icon-toggle-bar-border-width) solid
       var(--icon-toggle-bar-border-color);
   }
@@ -407,19 +410,6 @@ $icon-toggle-bar-page-padding: $spacer;
     .form-actions {
       flex: 0 0 auto;
       margin: 0;
-    }
-
-    // From xl up the design ends the bar with the close (X) alone, so the disc
-    // is removed visually while Enter and its accessible name stay.
-    @include media-breakpoint-up(xl) {
-      .form-actions {
-        position: absolute;
-        width: $border-width;
-        height: $border-width;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
     }
 
     .form-submit {
@@ -589,6 +579,20 @@ $icon-toggle-bar-page-padding: $spacer;
     @include icon-toggle-bar-disc;
 
     min-height: 0;
+  }
+
+  // From xl up the button lies on the search icon, without a look of its own.
+  @include media-breakpoint-up(xl) {
+    .form-actions {
+      position: absolute;
+      inset-inline-start: var(--icon-toggle-bar-padding-inline);
+    }
+
+    .form-submit {
+      width: var(--icon-toggle-bar-icon-size);
+      height: var(--icon-toggle-bar-icon-size);
+      background: none;
+    }
   }
 }
 
