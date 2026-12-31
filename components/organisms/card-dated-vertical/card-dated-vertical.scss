@@ -23,6 +23,10 @@
   &__day {
     font-size: #{$spacer * 1.625};
     letter-spacing: -0.02em;
+
+    [dir="rtl"] & {
+      letter-spacing: normal;
+    }
   }
 
   &__month {
