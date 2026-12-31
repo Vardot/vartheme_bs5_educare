@@ -6,6 +6,11 @@
   direction: rtl;
   unicode-bidi: plaintext;
 }
+@media (max-width: 767.98px) {
+  :where([dir="rtl"]) :is(h2, .h2) {
+    line-height: 1.2;
+  }
+}
 [dir="rtl"] [class*="bi-arrow-"]:not([class*="clockwise"], .bi-arrow-repeat)::before,
 [dir="rtl"] [class*="bi-box-arrow-"]::before,
 [dir="rtl"] [class*="bi-caret-"]::before,
