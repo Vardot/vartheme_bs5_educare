@@ -5,9 +5,6 @@
   --views-exposed-filters-search-basis: 16rem;
   --views-exposed-filters-search-min-width: 12rem;
   --views-exposed-filters-select-basis: 16.4375rem;
-  --views-exposed-filters-input-bg: var(--bs-white);
-  --views-exposed-filters-input-border: var(--bs-border-color);
-  --views-exposed-filters-input-radius: var(--bs-border-radius-sm);
 
   display: flex;
   flex-wrap: wrap;
@@ -35,10 +32,10 @@
 .views-exposed-filters .views-exposed-form > .js-form-type-textfield input[type="text"],
 .views-exposed-form.bef-exposed-form > [class*="form-item-search"] input[type="text"],
 .views-exposed-form.bef-exposed-form > .js-form-type-textfield input[type="text"] {
-  padding-inline-start: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23001D38%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+  padding-inline-start: 2.1875rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23050833%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: left 1rem center;
+  background-position: left 0.75rem center;
   background-size: 0.875rem;
 }
 
@@ -46,7 +43,7 @@
 :where([dir="rtl"]) .views-exposed-filters .views-exposed-form > .js-form-type-textfield input[type="text"],
 :where([dir="rtl"]) .views-exposed-form.bef-exposed-form > [class*="form-item-search"] input[type="text"],
 :where([dir="rtl"]) .views-exposed-form.bef-exposed-form > .js-form-type-textfield input[type="text"] {
-  background-position: right 1rem center;
+  background-position: right 0.75rem center;
 }
 
 .views-exposed-filters .views-exposed-form > .js-form-type-select,
@@ -132,123 +129,44 @@
   background-color: var(--bs-accent);
 }
 
-.views-exposed-filters .views-exposed-form label,
-.views-exposed-form.bef-exposed-form label {
-  margin-bottom: 0.5rem;
-  color: var(--bs-tertiary-color);
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
-}
-
-.views-exposed-filters .views-exposed-form .form-text,
-.views-exposed-filters .views-exposed-form .form-select,
-.views-exposed-filters .views-exposed-form input[type="text"],
-.views-exposed-filters .views-exposed-form select,
-.views-exposed-form.bef-exposed-form .form-text,
-.views-exposed-form.bef-exposed-form .form-select,
-.views-exposed-form.bef-exposed-form input[type="text"],
-.views-exposed-form.bef-exposed-form select {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  transition:
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
-  color: #404456;
-  border: var(--bs-border-width) solid var(--views-exposed-filters-input-border);
-  border-radius: var(--views-exposed-filters-input-radius);
-  background-color: var(--views-exposed-filters-input-bg);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.views-exposed-filters .views-exposed-form .form-text::placeholder,
-.views-exposed-filters .views-exposed-form .form-select::placeholder,
-.views-exposed-filters .views-exposed-form input[type="text"]::placeholder,
-.views-exposed-filters .views-exposed-form select::placeholder,
-.views-exposed-form.bef-exposed-form .form-text::placeholder,
-.views-exposed-form.bef-exposed-form .form-select::placeholder,
-.views-exposed-form.bef-exposed-form input[type="text"]::placeholder,
-.views-exposed-form.bef-exposed-form select::placeholder {
-  color: #404456;
-}
-
-.views-exposed-filters .views-exposed-form .form-text:focus,
-.views-exposed-filters .views-exposed-form .form-select:focus,
-.views-exposed-filters .views-exposed-form input[type="text"]:focus,
-.views-exposed-filters .views-exposed-form select:focus,
-.views-exposed-form.bef-exposed-form .form-text:focus,
-.views-exposed-form.bef-exposed-form .form-select:focus,
-.views-exposed-form.bef-exposed-form input[type="text"]:focus,
-.views-exposed-form.bef-exposed-form select:focus {
-  --views-exposed-filters-input-border: var(--bs-dark);
-}
-
 .views-exposed-filters .views-exposed-form .form-actions,
 .views-exposed-form.bef-exposed-form .form-actions {
   display: flex;
   align-items: center;
-  height: 3.125rem;
+  min-height: 2.8125rem;
   margin: 0;
   gap: 1.5rem;
 }
 
 .views-exposed-filters .views-exposed-form .form-submit,
 .views-exposed-form.bef-exposed-form .form-submit {
-  min-height: 2.5rem;
-  padding: 0;
-  transition:
-    color 0.15s ease-in-out,
-    text-decoration-color 0.15s ease-in-out;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: var(--bs-dark);
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-width: 0;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-disabled-bg: transparent;
+
+  min-height: 0;
+  border-radius: 0;
 }
 
-.views-exposed-filters .views-exposed-form .form-submit:hover,
-.views-exposed-filters .views-exposed-form .form-submit:focus,
-.views-exposed-form.bef-exposed-form .form-submit:hover,
-.views-exposed-form.bef-exposed-form .form-submit:focus {
-  text-decoration: underline;
-  color: var(--bs-dark);
-  background: transparent;
-}
-
-.views-exposed-filters .views-exposed-form .form-submit:focus-visible,
-.views-exposed-form.bef-exposed-form .form-submit:focus-visible {
-  outline: 0.125rem solid var(--vartheme-focus-inner-color);
-  outline-offset: 0;
-  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+.views-exposed-filters .views-exposed-form .form-submit:is(:hover, :active):not(:disabled, :focus-visible),
+.views-exposed-form.bef-exposed-form .form-submit:is(:hover, :active):not(:disabled, :focus-visible) {
+  box-shadow: 0 0.125rem 0 var(--bs-accent);
 }
 
 .views-exposed-filters .views-exposed-form [id*="edit-reset"],
 .views-exposed-filters .views-exposed-form input[name="reset"],
 .views-exposed-form.bef-exposed-form [id*="edit-reset"],
 .views-exposed-form.bef-exposed-form input[name="reset"] {
-  transition:
-    color 0.15s ease-in-out,
-    text-decoration-color 0.15s ease-in-out;
-  text-decoration: none;
-  text-transform: uppercase;
-  color: #404456;
-}
-
-.views-exposed-filters .views-exposed-form [id*="edit-reset"]:hover,
-.views-exposed-filters .views-exposed-form [id*="edit-reset"]:focus,
-.views-exposed-filters .views-exposed-form input[name="reset"]:hover,
-.views-exposed-filters .views-exposed-form input[name="reset"]:focus,
-.views-exposed-form.bef-exposed-form [id*="edit-reset"]:hover,
-.views-exposed-form.bef-exposed-form [id*="edit-reset"]:focus,
-.views-exposed-form.bef-exposed-form input[name="reset"]:hover,
-.views-exposed-form.bef-exposed-form input[name="reset"]:focus {
-  text-decoration: underline;
-  color: var(--bs-dark);
+  --bs-btn-color: #404456;
+  --bs-btn-disabled-color: #404456;
 }
 
 .facets-widget-checkbox > ul {

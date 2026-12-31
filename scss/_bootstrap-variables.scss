@@ -220,6 +220,47 @@ $carousel-control-next-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w
 
 $carousel-transition-duration: .6s !default;
 
+// Override the default form variables.
+$input-padding-y: 0.6875rem;
+$input-padding-x: 0.6875rem;
+$input-font-size: $font-size-sm;
+$input-padding-y-sm: 0.4375rem;
+$input-padding-x-sm: 0.6875rem;
+$input-font-size-sm: $font-size-sm;
+$input-bg: #FFFFFF;
+$input-border-radius: $border-radius-sm;
+$input-border-radius-sm: $border-radius-sm;
+$input-border-radius-lg: $border-radius-sm;
+$input-focus-border-color: var(--bs-accent);
+$input-focus-box-shadow: none;
+$input-placeholder-color: $subtle-text;
+$input-disabled-color: rgba($subtle-text, 0.5);
+$input-disabled-bg: var(--bs-border-color);
+$input-disabled-border-color: $dark-border;
+
+$form-label-font-size: 1rem;
+$form-text-margin-top: 0.5rem;
+$form-text-font-size: 0.75rem;
+$form-text-color: $subtle-text;
+
+$form-check-input-width: 1rem;
+$form-check-min-height: 1.3125rem;
+$form-check-padding-start: 1.5rem;
+$form-check-input-bg: transparent;
+$form-check-input-border: 0.0625rem solid $dark-border;
+$form-check-input-border-radius: $border-radius-sm;
+$form-check-input-focus-border: var(--bs-accent);
+$form-check-input-focus-box-shadow: none;
+
+$form-switch-color: $navy-600;
+$form-switch-width: 2rem;
+$form-switch-padding-start: 2.5rem;
+$form-switch-focus-color: $navy-600;
+
+$form-select-bg-size: 1rem 0.625rem;
+$form-select-indicator-color: $navy-600;
+$form-select-focus-box-shadow: none;
+
 // The border of a valid and of an invalid field is light, their icon is strong.
 $form-valid-border-color: var(--bs-success-border-subtle);
 $form-invalid-border-color: var(--bs-danger-border-subtle);
