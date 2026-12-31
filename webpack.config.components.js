@@ -42,6 +42,8 @@ module.exports = {
     'organisms/social-auth/social-auth': ['./components/organisms/social-auth/social-auth.scss'],
     'organisms/card-impressed/card-impressed': ['./components/organisms/card-impressed/card-impressed.scss'],
     'organisms/card-overlay/card-overlay': ['./components/organisms/card-overlay/card-overlay.scss'],
+    'atoms/taxonomy/taxonomy': ['./components/atoms/taxonomy/taxonomy.scss'],
+    'molecules/figure/figure': ['./components/molecules/figure/figure.scss'],
     'organisms/card-featured/card-featured': ['./components/organisms/card-featured/card-featured.scss'],
     'organisms/card-program/card-program': ['./components/organisms/card-program/card-program.scss'],
     'organisms/card-text/card-text': ['./components/organisms/card-text/card-text.scss'],

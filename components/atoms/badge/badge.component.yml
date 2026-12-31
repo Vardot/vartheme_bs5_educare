@@ -4,7 +4,6 @@ group: Base
 props:
   type: object
   required:
-    - label
     - variant
   properties:
     label:

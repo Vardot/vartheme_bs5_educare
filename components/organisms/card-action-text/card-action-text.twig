@@ -98,10 +98,10 @@
 
 {% set action_icon_attributes = create_attribute().addClass([
   'card-action-text__icon',
-  'float-end',
-  'ms-3',
-  'mb-3',
-  'position-relative',
+  'position-absolute',
+  'top-0',
+  'end-0',
+  (padded ? 'm-4' : 'm-0'),
   'overflow-hidden',
   'rounded-circle',
   'border-0',
@@ -123,7 +123,7 @@
 <div{{ attributes }}>
   <div{{ card_body_attributes }}>
 
-    {# Bootstrap action icon — floated top-right; on card hover the circle
+    {# Bootstrap action icon in the top corner; on card hover the circle
      # fills with the accent color and the arrow glyph rotates into place. #}
     {% if show_action_icon %}
       <div{{ action_icon_attributes }} aria-hidden="true">

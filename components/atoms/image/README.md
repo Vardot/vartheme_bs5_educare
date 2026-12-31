@@ -45,7 +45,7 @@ Use this component when you need a reusable image that can:
 
 ### Crop and fit
 
-- `ratio`: aspect-ratio crop — `ratio-auto` (no crop), `ratio-16x9`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`; defaults to `ratio-auto`
+- `ratio`: aspect-ratio crop — `ratio-auto` (no crop), `ratio-16x9`, `ratio-16x10`, `ratio-3x2`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`, `ratio-16x5`; defaults to `ratio-auto`
 - `fit`: behavior inside a fixed ratio — `object-fit-cover`, `object-fit-contain`; defaults to `object-fit-cover`
 
 ### Layout and appearance
@@ -61,9 +61,12 @@ Use this component when you need a reusable image that can:
 |---|---|
 | `ratio-auto` | Auto (no crop) |
 | `ratio-16x9` | Wide (16:9) |
+| `ratio-16x10` | Wide (16:10) |
+| `ratio-3x2` | Photo (3:2) |
 | `ratio-4x3` | Standard (4:3) |
 | `ratio-1x1` | Square (1:1) |
 | `ratio-21x9` | Ultra-wide (21:9) |
+| `ratio-16x5` | Banner (16:5) |
 
 ## Example: basic image
 

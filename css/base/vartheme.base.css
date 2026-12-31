@@ -271,6 +271,17 @@ blockquote:not([class]) > :last-child {
   padding-block: 0 1.5rem;
 }
 
+.card-body > .rich-text:last-child > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+  .g-4,
+  .gx-4 {
+    --bs-gutter-x: 1.5rem;
+  }
+}
+
 a {
   text-underline-offset: 0.25em;
 }
@@ -290,6 +301,14 @@ a {
 
 .text-subtle-text {
   color: #404456;
+}
+
+.text-dark {
+  color: var(--bs-body-color) !important;
+}
+
+.text-white-50 {
+  color: #c5cadd !important;
 }
 
 .btn {
@@ -348,11 +367,17 @@ a {
 }
 
 .bg-dark,
+.bg-primary,
+.bg-body-tertiary,
+.text-bg-dark,
+.text-bg-primary,
 .bg-black,
 [data-bs-theme="dark"] {
   --bs-emphasis-color: var(--bs-white);
   --bs-emphasis-color-rgb: 255, 255, 255;
   --bs-secondary-color: #c5cadd;
+  --bs-link-color-rgb: 255, 255, 255;
+  --bs-link-hover-color-rgb: 255, 255, 255;
 }
 
 .bg-white,
@@ -369,6 +394,8 @@ a {
   --bs-emphasis-color: #050833;
   --bs-emphasis-color-rgb: 5, 8, 51;
   --bs-secondary-color: #404456;
+  --bs-link-color-rgb: 5, 8, 51;
+  --bs-link-hover-color-rgb: 5, 8, 51;
 }
 
 .list-group-item-secondary {

@@ -25,8 +25,9 @@
  *                      | bg-light | bg-dark | bg-dark-subtle | bg-black
  *                      | bg-white | bg-transparent) Defaults to `bg-dark`.
  * - number_size: Bootstrap display-* utility for the number.
- *                (display-1 | display-2 | display-3 | display-4
- *                 | display-5 | display-6) Defaults to `display-1`.
+ *                (display-numbers | display-1 | display-2 | display-3
+ *                 | display-4 | display-5 | display-6) Defaults to
+ *                 `display-numbers`.
  * - number_color: Bootstrap text colour for the number.
  *                 (text-body | text-primary | text-secondary | text-success
  *                  | text-danger | text-warning | text-info | text-light
@@ -58,7 +59,7 @@
 {# Variables: scalar props with schema defaults. #}
 {% set suffix           = suffix|default('+') %}
 {% set background_color = background_color|default('bg-dark') %}
-{% set number_size      = number_size|default('display-1') %}
+{% set number_size      = number_size|default('display-numbers') %}
 {% set number_color     = number_color|default('text-white') %}
 {% set suffix_color     = suffix_color|default('text-white-50') %}
 {% set description_size = description_size|default('fs-6') %}
@@ -68,9 +69,7 @@
 {% set classes = [
   'figure',
   background_color,
-  'p-4',
-  'p-lg-5',
-] %}
+]|merge(background_color == 'bg-transparent' ? ['mb-0'] : ['p-4', 'p-lg-5']) %}
 
 {# Logic: per-region attributes for the border-accent content wrapper. #}
 {% if not content_attributes %}
@@ -82,14 +81,14 @@
   'border-start',
   'border-2',
   'border-white',
-  'border-opacity-25',
-  'ps-3',
+  'border-opacity-10',
+  'ps-4',
 ] %}
 {% set content_attributes = content_attributes.addClass(content_classes) %}
 
 {# Logic: number, suffix, and description class lists. #}
-{% set number_classes = [number_size, number_color, 'lh-1'] %}
-{% set suffix_classes = ['fs-3', 'fw-semibold', suffix_color, 'mt-2'] %}
+{% set number_classes = [number_size, number_color] %}
+{% set suffix_classes = ['figure__suffix', 'fw-semibold', suffix_color] %}
 {% set description_classes = [description_size, description_color, 'mb-0', 'mt-2'] %}
 
 {# Print the HTML. #}

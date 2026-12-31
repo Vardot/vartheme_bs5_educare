@@ -6,12 +6,12 @@ import templateSource from './card-action-text.twig?raw';
 
 # Action Card Text
 
-A stacked text card with a **Bootstrap icon** floated to the top-right corner and a single drag-and-drop `content` slot. Drop any components — heading, text, button, or others — into the content area to build the card however you need.
+A stacked text card with a **Bootstrap icon** in the top end corner and a single drag-and-drop `content` slot. Drop any components — heading, text, button, or others — into the content area to build the card however you need.
 
-- The icon is always present — **no image upload required**
+- The icon shows by default, `show_action_icon: false` hides it — **no image upload required**
 - **Icon:** `bi-arrow-right` in a white circle, pointing up-right (-45deg) by default
 - **Hover animation:** the circle fills with the accent (#FF9A52) colour (slide-in) and the arrow rotates to point right (0deg)
-- The icon floats right (`float-end`) so content flows naturally to its left and below
+- The first line of the content stands beside the icon, the rest at the bottom of the card
 - **One `content` slot** — use heading, text, button, or any other component inside it
 - `stretched_link` requires `link_url` — makes the entire card clickable
 - `padded: true` adds `p-4` to the card body
@@ -19,7 +19,7 @@ A stacked text card with a **Bootstrap icon** floated to the top-right corner an
 
 > ### Bootstrap documentation
 > - [Cards](https://getbootstrap.com/docs/5.3/components/card/)
-> - [Float utilities](https://getbootstrap.com/docs/5.3/utilities/float/)
+> - [Position utilities](https://getbootstrap.com/docs/5.3/utilities/position/)
 > - [Background utilities](https://getbootstrap.com/docs/5.3/utilities/background/)
 > - [Stretched link](https://getbootstrap.com/docs/5.3/helpers/stretched-link/)
 > - [Shadows](https://getbootstrap.com/docs/5.3/utilities/shadows/)

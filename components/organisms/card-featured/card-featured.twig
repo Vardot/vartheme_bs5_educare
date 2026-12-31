@@ -41,7 +41,7 @@
 
 {# Variables: scalar props with schema defaults. #}
 {% set media_position = media_position|default('start') %}
-{% set ratio = ratio|default('ratio-16x9') %}
+{% set ratio = ratio|default('ratio-3x2') %}
 {% set fit = fit|default('object-fit-cover') %}
 {% set corner_style = corner_style|default('rounded-0') %}
 {% set content_vertical_alignment = content_vertical_alignment|default('align-items-center') %}
@@ -155,6 +155,7 @@
       [
         'col-12',
         'd-flex',
+        'align-self-stretch',
       ]
       |merge(end_column_xs_size)
       |merge(end_column_sm_size)
@@ -172,8 +173,9 @@
 {# As high as the picture, not as the column: the rounded corners stay on the
    picture when the text beside it is taller. #}
 {% set media_wrap_class_list = [
+  'card-featured__media',
   'w-100',
-  'align-self-start',
+  (content_vertical_alignment == 'align-items-center' ? 'align-self-center' : 'align-self-start'),
   'position-relative',
   (not card_border ? corner_style : ''),
   (not card_border ? 'overflow-hidden' : ''),
@@ -184,7 +186,7 @@
   'top-0',
   'start-0',
   'z-3',
-  'm-3',
+  'm-1',
   'd-flex',
   'align-items-center',
   'w-25',
@@ -201,14 +203,20 @@
   'd-flex',
   'flex-column',
   'w-100',
-  'flex-grow-1'
+  'flex-grow-1',
+  'position-relative',
+  content_vertical_alignment|replace({'align-items-': 'justify-content-'}),
 ]|filter(v => v is not empty) %}
 
 {% set content_body_class_list = [
   'card-body',
+  'd-flex',
+  'flex-column',
+  'gap-2',
   'w-100',
   'flex-grow-0',
   content_padding_class,
+  (show_action_icon and not padded ? 'py-3' : ''),
   empty_slot_classes,
   (card_border ? '' : 'border-0')
 ]|filter(v => v is not empty) %}
@@ -272,15 +280,15 @@
 
 {% set action_icon_wrap_attributes = create_attribute().addClass([
   'card-featured__icon',
-  'float-end',
-  'ms-3',
-  'mb-2',
-  'position-relative',
+  'position-absolute',
+  'top-0',
+  'end-0',
+  (padded ? 'm-4' : ''),
   'overflow-hidden',
   'rounded-circle',
   'border-0',
   'shadow-none',
-  'bg-transparent',
+  'bg-white',
   'd-flex',
   'align-items-center',
   'justify-content-center',
@@ -310,16 +318,15 @@
 
     <div{{ content_col_attributes }}>
       <div{{ content_stack_attributes }}>
+        {# Bootstrap action icon in the top corner; on card hover the circle
+         # fills with the accent color and the arrow glyph rotates into place. #}
+        {% if show_action_icon %}
+          <div{{ action_icon_wrap_attributes }} aria-hidden="true">
+            <span class="card-featured__icon-fill"></span>
+            <i class="bi bi-arrow-right card-featured__icon-glyph text-dark"></i>
+          </div>
+        {% endif %}
         <div{{ content_body_attributes }}>
-          {# Bootstrap action icon — floated top-right; on card hover the
-           # circle fills with the accent color and the arrow glyph rotates
-           # into place. #}
-          {% if show_action_icon %}
-            <div{{ action_icon_wrap_attributes }} aria-hidden="true">
-              <span class="card-featured__icon-fill"></span>
-              <i class="bi bi-arrow-right card-featured__icon-glyph text-dark"></i>
-            </div>
-          {% endif %}
           {{ content_slot }}
           {% if not has_content_slot and canvas_is_preview|default(false) %}
             <div{{ content_placeholder_attributes }}>{{ 'Drop content here'|t }}</div>

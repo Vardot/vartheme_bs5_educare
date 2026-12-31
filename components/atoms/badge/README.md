@@ -38,7 +38,7 @@ Use this component when you need a reusable badge that can:
 
 ### Content
 
-- `label` (required): text shown inside the badge
+- `label`: text shown inside the badge; without a label and an icon nothing is printed
 - `url`: if provided, the badge renders as a link; defaults to `""`
 
 ### Appearance

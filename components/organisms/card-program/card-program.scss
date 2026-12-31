@@ -8,9 +8,14 @@
   .card-body { column-gap: #{$spacer * 2}; }
 
   &__title-wrap {
-    // Keep the accent line + title tight; 0.75rem has no exact utility.
-    gap: #{$spacer * 0.75};
     overflow: hidden;
+  }
+
+  // The metadata starts at the same place in every row.
+  &__cols {
+    @include media-breakpoint-up(md) {
+      flex: 0 0 40%;
+    }
   }
 
   &__title {
@@ -29,32 +34,29 @@
   }
 
   // Accent line: grows from 0 to full width on row hover/focus, pushing the
-  // title over. Gap on __title-wrap keeps the spacing constant regardless.
+  // title over.
   &__line {
-    --line-height: #{$spacer * 0.0625};   // 0.0625rem = 1px
+    --line-height: #{$spacer * 0.125};
     --line-width: #{$spacer};              // 1rem
     --line-transition-duration: 0.35s;
     --line-transition-easing: ease;
     width: 0;
     height: var(--line-height);
     background: var(--bs-secondary-color);
-    transition: width var(--line-transition-duration) var(--line-transition-easing);
+    transition: var(--line-transition-duration) var(--line-transition-easing);
+    transition-property: width, margin;
   }
 
   &:hover &__line,
   &:focus-within &__line {
     width: var(--line-width);
+    margin-inline-end: $spacer * 0.75;
   }
 
   @media (prefers-reduced-motion: reduce) {
     &__line {
       transition: none;
     }
-  }
-
-  // On phones the columns start under the title, not under its line.
-  @include media-breakpoint-down(md) {
-    &__cols { padding-inline-start: #{$spacer * 0.75}; }
   }
 
   &__col {

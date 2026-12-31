@@ -38,18 +38,24 @@ props:
       enum:
         - ratio-auto
         - ratio-16x9
+        - ratio-16x10
+        - ratio-3x2
         - ratio-4x3
         - ratio-1x1
         - ratio-21x9
+        - ratio-16x5
       default: ratio-auto
       examples:
         - ratio-auto
       meta:enum:
         ratio-auto: Auto (no crop)
         ratio-16x9: Wide (16:9)
+        ratio-16x10: Wide (16:10)
+        ratio-3x2: Photo (3:2)
         ratio-4x3: Standard (4:3)
         ratio-1x1: Square (1:1)
         ratio-21x9: Ultra-wide (21:9)
+        ratio-16x5: Banner (16:5)
     fit:
       type: string
       title: Image fit

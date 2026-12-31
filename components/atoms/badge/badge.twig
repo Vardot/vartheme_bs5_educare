@@ -77,8 +77,7 @@
 {% set root_classes = [
   'badge',
   variant,
-  radius,
-  size,
+  radius == 'rounded-1' ? '' : radius,
   size_modifier,
   'text-decoration-none',
   'd-inline-flex',
@@ -87,7 +86,7 @@
   'lh-1',
   'me-3',
   'align-middle',
-] %}
+]|filter(v => v is not empty) %}
 {% set root_classes = has_indicator ? root_classes|merge(['position-relative']) : root_classes %}
 
 {% set icon_wrapper_classes = ['d-inline-flex', 'align-items-center', 'flex-shrink-0'] %}
@@ -128,27 +127,29 @@
 {% set dot_indicator_attributes = create_attribute().addClass(dot_indicator_classes) %}
 {% set dot_text_attributes = create_attribute().addClass(['visually-hidden']) %}
 
-{# Print the HTML. #}
-<{{ root_tag }}{{ attributes }}>
-  {% if has_icon and icon_first %}
-    <span{{ icon_wrapper_attributes }}>
-      {{ include('vartheme_bs5_educare:icon', {icon: icon_value}, with_context: false) }}
-    </span>
-    <span{{ label_after_icon_attributes }}>{{ label }}</span>
-  {% elseif has_icon and not icon_first %}
-    <span>{{ label }}</span>
-    <span{{ icon_after_wrapper_attributes }}>
-      {{ include('vartheme_bs5_educare:icon', {icon: icon_value}, with_context: false) }}
-    </span>
-  {% else %}
-    <span>{{ label }}</span>
-  {% endif %}
-
-  {% if has_indicator %}
-    {% if indicator == 'count' %}
-      <span{{ count_indicator_attributes }}>{{ indicator_text }}</span>
-    {% elseif indicator == 'dot' %}
-      <span{{ dot_indicator_attributes }}><span{{ dot_text_attributes }}>{{ 'New'|t }}</span></span>
+{# Print the HTML, only when there is a label or an icon. #}
+{% if has_icon or label|default('')|render|trim is not empty %}
+  <{{ root_tag }}{{ attributes }}>
+    {% if has_icon and icon_first %}
+      <span{{ icon_wrapper_attributes }}>
+        {{ include('vartheme_bs5_educare:icon', {icon: icon_value}, with_context: false) }}
+      </span>
+      <span{{ label_after_icon_attributes }}>{{ label }}</span>
+    {% elseif has_icon and not icon_first %}
+      <span>{{ label }}</span>
+      <span{{ icon_after_wrapper_attributes }}>
+        {{ include('vartheme_bs5_educare:icon', {icon: icon_value}, with_context: false) }}
+      </span>
+    {% else %}
+      <span>{{ label }}</span>
     {% endif %}
-  {% endif %}
-</{{ root_tag }}>
+
+    {% if has_indicator %}
+      {% if indicator == 'count' %}
+        <span{{ count_indicator_attributes }}>{{ indicator_text }}</span>
+      {% elseif indicator == 'dot' %}
+        <span{{ dot_indicator_attributes }}><span{{ dot_text_attributes }}>{{ 'New'|t }}</span></span>
+      {% endif %}
+    {% endif %}
+  </{{ root_tag }}>
+{% endif %}

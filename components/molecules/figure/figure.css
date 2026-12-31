@@ -1,0 +1,14 @@
+.figure__suffix {
+  top: 0;
+  margin-block-start: 1rem;
+  opacity: 0.65;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 767.98px) {
+  .figure__suffix {
+    margin-block-start: 0.75rem;
+    font-size: 1.125rem;
+  }
+}

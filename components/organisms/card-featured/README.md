@@ -35,7 +35,7 @@ Use this component when you need a reusable featured card that can:
 
 - `media_position`: where the media column appears — `start`, `end`, `no-media`; defaults to `start`
 - `media_image`: optional image object (used when the media slot is empty); leave empty to show the placeholder
-- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`; defaults to `ratio-16x9`
+- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-16x10`, `ratio-3x2`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`, `ratio-16x5`; defaults to `ratio-3x2`
 - `fit`: how the image fills a fixed ratio — `object-fit-cover` (fill/crop), `object-fit-contain` (fit/no crop); defaults to `object-fit-cover`
 
 ### Column ratios (per breakpoint)

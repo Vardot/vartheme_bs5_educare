@@ -111,7 +111,7 @@
   'align-items-start',
   'align-items-md-center',
   'row-gap-2',
-  (padded ? 'p-4' : 'py-4'),
+  (padded ? 'p-4' : 'px-0 py-4'),
   (separator ? 'border-bottom' : ''),
 ]|filter(v => v is not empty)) %}
 
@@ -124,14 +124,13 @@
   'min-w-0',
 ]) %}
 
-{# Logic: metadata columns wrapper (right, does not shrink). #}
+{# Logic: metadata columns wrapper. #}
 {% set cols_attributes = create_attribute().addClass([
   'card-program__cols',
   'd-flex',
   'flex-wrap',
   'align-items-center',
   'gap-3',
-  'flex-shrink-0',
 ]) %}
 
 {# Print the HTML. #}
