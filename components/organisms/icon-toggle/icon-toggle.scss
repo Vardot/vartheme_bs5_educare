@@ -115,7 +115,7 @@ $icon-toggle-bar-page-padding: $spacer;
   // Below xl the trigger sits just before the hamburger, whose tap target the
   // theme sizes like this one; the gap leaves the two glyphs a size-6 apart.
   --icon-toggle-header-toggler-width: #{$spacer * 2.5};
-  --icon-toggle-header-toggler-height: #{$spacer * 2.5};
+  --icon-toggle-header-toggler-height: #{$spacer * 3};
   --icon-toggle-header-icon-gap: #{$spacer * 0.5};
 
   position: relative;

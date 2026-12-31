@@ -405,6 +405,11 @@ a {
 // collapse panel and the hamburger toggles visibility — all handled by
 // stock Bootstrap classes rather than custom media queries.
 
+// The line of the header keeps one height, with and without its menu.
+header[role="banner"] .sdc-group {
+  min-height: $spacer * 3;
+}
+
 // Default stacked gap inside the collapsed navbar (< xl).
 header[role="banner"] .navbar-nav {
   gap: 0.25rem;
@@ -924,6 +929,32 @@ footer.footer {
       // Center the pills on the line of the title: font size x line height.
       min-block-size: $h2-font-size * 1.2;
     }
+  }
+}
+
+// The number of results stands below the filter, above the first program.
+.view-id-programs:has(> .view-filters) {
+  display: flex;
+  flex-direction: column;
+
+  > .view-header {
+    display: contents;
+
+    > :is(h1, h2) {
+      margin-bottom: $spacer * 2;
+    }
+  }
+
+  .vb-result-summary {
+    order: 1;
+  }
+
+  > .view-filters ~ * {
+    order: 2;
+  }
+
+  > .view-content {
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
   }
 }
 
