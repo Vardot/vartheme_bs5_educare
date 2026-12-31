@@ -42,7 +42,7 @@
  *               w-100 utility class. Defaults to `false`.
  * - radius: Bootstrap border-radius utility class. (rounded | rounded-0
  *           | rounded-1 | rounded-2 | rounded-3 | rounded-4 | rounded-pill)
- *           Defaults to `rounded-1`.
+ *           Defaults to `rounded-pill`. A circle icon has always a pill.
  *
  * Available variables (Twig includes only, not a prop):
  * - label_context: Hidden text read after the label by screen readers, such
@@ -72,7 +72,7 @@
 {% set target = target|default('self') %}
 {% set icon = icon|default('none') %}
 {% set alignment = alignment|default('inline') %}
-{% set radius = radius|default('rounded-1') %}
+{% set radius = icon_circle|default(false) ? 'rounded-pill' : radius|default('rounded-pill') %}
 {% set label_context = label_context|default('') %}
 
 {# Variables: boolean props.
@@ -130,7 +130,6 @@
   'align-items-center',
   'justify-content-center',
   'gap-2',
-  'fw-bold',
 ]|merge(size_text_classes)|merge(width_classes)|merge(padding_classes)|merge(inline_classes)|merge(icon_order_classes)|merge(icon_circle_classes)|merge(icon_circle_white_text_classes)|merge(icon_circle_grow_classes) %}
 
 {# Logic: alignment wrapper class, only for non-inline alignments. #}
@@ -197,19 +196,9 @@
 
 {% if has_icon %}
   {% if icon_circle %}
-    <span class="btn__icon-circle">
-      {{ include('vartheme_bs5_educare:bootstrap-icon', {
-        icon: icon_value,
-        icon_size: 'fs-5',
-        attributes: create_attribute().addClass('btn__icon-circle-glyph')
-      }, with_context = false) }}
-      {{ include('vartheme_bs5_educare:bootstrap-icon', {
-        icon: 'arrow-right',
-        icon_size: 'fs-5',
-        attributes: create_attribute()
-          .addClass('btn__icon-circle-glyph-hover')
-          .setAttribute('aria-hidden', 'true')
-      }, with_context = false) }}
+    <span class="btn__icon-circle" aria-hidden="true">
+      <i class="bi bi-{{ icon_value }} btn__icon-circle-glyph"></i>
+      <i class="bi bi-arrow-right btn__icon-circle-glyph-hover"></i>
     </span>
   {% else %}
     {{ include('vartheme_bs5_educare:bootstrap-icon', {

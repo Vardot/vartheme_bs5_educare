@@ -207,12 +207,74 @@ a {
   text-underline-offset: 0.25em;
 }
 
+:is(.rich-text, .rich-text-block, .text-formatted) a:not([class*="btn"]) {
+  font-weight: 500;
+}
+
+:is(.rich-text, .rich-text-block, .text-formatted) a:not([class*="btn"]):hover {
+  text-decoration: underline;
+  color: var(--bs-dark);
+}
+
+:is(.bg-dark, .bg-black, [data-bs-theme="dark"]) :is(.rich-text, .rich-text-block, .text-formatted) a:not([class*="btn"]):hover {
+  color: var(--bs-secondary-color);
+}
+
 .text-subtle-text {
   color: #404456;
 }
 
-.btn-outline-primary:not(.bg-dark *, .bg-black *) {
-  --bs-btn-color: rgb(0%, 10.5882352941%, 37.7647058824%);
+.btn {
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.98px) {
+  .btn {
+    --bs-btn-padding-x: 0.9375rem;
+    --bs-btn-font-size: 0.875rem;
+
+    min-height: 2.75rem;
+  }
+}
+
+.btn-primary {
+  --bs-btn-color: #050833;
+  --bs-btn-bg: var(--bs-accent);
+  --bs-btn-border-color: var(--bs-accent);
+  --bs-btn-hover-color: #050833;
+  --bs-btn-hover-bg: color-mix(in srgb, var(--bs-accent) 80%, #fff);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-accent) 80%, #fff);
+  --bs-btn-active-color: #050833;
+  --bs-btn-active-bg: color-mix(in srgb, var(--bs-accent) 80%, #fff);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--bs-accent) 80%, #fff);
+  --bs-btn-disabled-color: #050833;
+  --bs-btn-disabled-bg: var(--bs-accent);
+  --bs-btn-disabled-border-color: var(--bs-accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #050833;
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: #050833;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--bs-accent);
+  --bs-btn-active-color: #050833;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--bs-accent);
+  --bs-btn-disabled-color: #050833;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--bs-accent);
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-disabled-color: var(--bs-emphasis-color);
+
+  color: var(--bs-emphasis-color);
+}
+
+.btn-outline-primary:is(:hover, :active, .active):not(:disabled, .disabled) {
+  box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-btn-hover-border-color);
 }
 
 .bg-dark,
@@ -761,7 +823,7 @@ footer.footer hr {
   content: "";
   background-color: currentColor;
   inset-inline-start: 0.9375rem;
-  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
+  mask: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23050833%27%3e%3cpath d=%27M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414%27/%3e%3c/svg%3e") center/0.5625rem no-repeat;
 }
 
 .invalid-feedback a,
