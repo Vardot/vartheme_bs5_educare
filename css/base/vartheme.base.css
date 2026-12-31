@@ -271,6 +271,20 @@ blockquote:not([class]) > :last-child {
   padding-block: 0 1.5rem;
 }
 
+.sdc-section__header {
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .sdc-section__header {
+    margin-bottom: 2rem;
+  }
+}
+
+.sdc-section__footer {
+  margin-top: 2rem;
+}
+
 .card-body > .rich-text:last-child > :last-child {
   margin-bottom: 0;
 }

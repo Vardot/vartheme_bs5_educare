@@ -242,6 +242,19 @@ blockquote:not([class]) {
   padding-block: 0 1.5rem;
 }
 
+// The title and the closing part of a section.
+.sdc-section__header {
+  margin-bottom: $spacer * 2.5;
+
+  @include media-breakpoint-down(md) {
+    margin-bottom: $spacer * 2;
+  }
+}
+
+.sdc-section__footer {
+  margin-top: $spacer * 2;
+}
+
 // The last text of a card ends at the edge of its content.
 .card-body > .rich-text:last-child > :last-child {
   margin-bottom: 0;

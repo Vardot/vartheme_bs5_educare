@@ -81,7 +81,7 @@
 {% endif %}
 
 {% set container_classes = ['container', 'position-relative', 'z-1'] %}
-{% set row_classes = ['row', 'align-items-center', 'g-4', 'g-lg-5'] %}
+{% set row_classes = ['row', 'align-items-center', 'g-4'] %}
 {% set text_col_classes = ['col-lg-6', align, 'd-flex', 'flex-column', 'justify-content-center'] %}
 {% if image_on_left %}
   {% set text_col_classes = text_col_classes|merge(['order-lg-2']) %}
@@ -171,7 +171,7 @@
             fit: 'object-fit-cover',
             align: 'me-auto',
             width: 'w-100',
-            rounded: 'rounded-3',
+            rounded: 'rounded-0',
             loading: 'lazy',
           }, false) }}
         {% endif %}

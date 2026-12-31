@@ -3,8 +3,7 @@
 //
 // Responsive layout for the media banner: a wider-than-content band on desktop,
 // a tall portrait band on phones, a cover image that fills the banner at any
-// aspect ratio, and light breadcrumb colors on the dark overlay. Scoped to the
-// `.media-banner` block so nothing leaks to the rest of the theme.
+// aspect ratio.
 
 @import "../../defaults"; // Global component defaults.
 
@@ -58,57 +57,8 @@
     width: 100%;
   }
 
-  // Phones: content drops to the bottom over the gradient overlay.
+  // Phones: the content stands at the bottom.
   @include media-breakpoint-down(md) {
     justify-content: flex-end;
-  }
-
-  // Gradient overlay: dark under the text, clear at the other side. White text
-  // keeps a contrast of 4.5:1 in the dark part on any picture. Below lg the
-  // text is as wide as the banner, so the dark part is as well.
-  &__overlay {
-    background: rgba($black, 0.6);
-  }
-
-  &--gradient {
-    @include media-breakpoint-up(lg) {
-      .media-banner__overlay {
-        background: linear-gradient(90deg, rgba($black, 0.6) 55%, rgba($black, 0) 90%);
-      }
-
-      .media-banner__content {
-        max-width: 50%;
-      }
-    }
-  }
-
-  // Breadcrumb sits on the dark banner overlay, so use light, legible colors.
-  // The extra `.breadcrumb` qualifier outranks the breadcrumb component's
-  // default `--bs-dark` item/divider color. Breadcrumbs rendered outside the
-  // media banner keep their default styling.
-  //
-  // Size/weight follow the approved design (Desktop/Components/Breadcrumb):
-  // 12px, bold, line-height 1.35.
-  .breadcrumb .breadcrumb-item,
-  .breadcrumb .breadcrumb-item.active {
-    color: rgba($white, 0.8);
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .breadcrumb .breadcrumb-item a {
-    color: var(--bs-white);
-    text-decoration: none;
-
-    &:hover,
-    &:focus {
-      color: var(--bs-white);
-      text-decoration: none;
-    }
-  }
-
-  .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-    color: rgba($white, 0.6);
   }
 }

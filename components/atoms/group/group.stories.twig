@@ -299,9 +299,9 @@
 } %}
 {% embed 'vartheme_bs5_educare:group' with _context %}
   {% block content %}
-    <div class="p-3 border rounded">First item</div>
-    <div class="p-3 border rounded">Second item</div>
-    <div class="p-3 border rounded">Third item</div>
+    <div class="p-3 border">First item</div>
+    <div class="p-3 border">Second item</div>
+    <div class="p-3 border">Third item</div>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -309,7 +309,7 @@
 {% story HorizontalActions with {
   name: 'Horizontal actions',
   args: {
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-dark',
     direction: 'horizontal',
     gap: 'gap-2',
     wrap: 'wrap',
@@ -376,7 +376,7 @@
 {% story CenteredCallout with {
   name: 'Centered callout',
   args: {
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-dark',
     direction: 'vertical',
     gap: 'gap-3',
     wrap: 'wrap',
@@ -408,7 +408,7 @@
 {% story SpacedStack with {
   name: 'Spaced stack',
   args: {
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-dark',
     direction: 'vertical',
     gap: 'gap-4',
     wrap: 'wrap',
