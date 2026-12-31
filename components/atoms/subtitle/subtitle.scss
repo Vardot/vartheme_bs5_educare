@@ -3,6 +3,7 @@
 @import "../../defaults";
 
 .sdc-subtitle {
+  margin-bottom: $spacer * 0.8;
   color: var(--bs-secondary-color);
 
   &__line {
