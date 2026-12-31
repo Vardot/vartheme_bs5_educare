@@ -92,7 +92,7 @@
   height: 1rem;
   transition: transform var(--mega-menu-hover-duration) var(--mega-menu-hover-easing);
   transform: rotate(-45deg);
-  color: var(--bs-dark);
+  color: var(--bs-body-color);
 }
 
 :where([dir="rtl"]) .mega-menu__arrow-icon {

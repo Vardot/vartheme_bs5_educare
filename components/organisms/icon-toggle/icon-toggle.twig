@@ -73,9 +73,9 @@
  # `aria-expanded` state, Escape, outside clicks and returning focus to the
  # trigger. `dropdown-menu-end` is Bootstrap's own end-side alignment. #}
 {% set button_classes = ['icon-toggle__button'] %}
-{# The label shows from xxl up, where the header row has room for it; below
- # that the trigger is the icon alone. #}
-{% set label_classes = ['icon-toggle__label', 'd-none', 'd-xxl-inline'] %}
+{# The label shows from xl up, beside the menu; below that the trigger is the
+ # icon alone. #}
+{% set label_classes = ['icon-toggle__label', 'd-none', 'd-xl-inline'] %}
 {% set close_classes = ['icon-toggle__close'] %}
 {# The bar's leading magnifier is a desktop-only mark: below xl, the header's
  # `navbar-expand-xl` breakpoint, the band carries the field and its submit disc alone. #}
@@ -149,11 +149,7 @@
 {% set attributes = attributes.addClass(classes) %}
 <div{{ attributes }}>
   <button{{ button_attributes }}>
-    {{ include('vartheme_bs5_educare:bootstrap-icon', {
-      icon: icon,
-      icon_size: 'fs-4',
-      attributes: create_attribute().addClass('icon-toggle__icon'),
-    }, with_context = false) }}
+    <i class="bi bi-{{ icon }} icon-toggle__icon" aria-hidden="true"></i>
     {% if show_label %}
       <span{{ label_attributes }}>{{ label }}</span>
     {% endif %}
@@ -162,11 +158,7 @@
   <div{{ panel_attributes }}>
     <div{{ inner_attributes }}>
       {% if panel == 'bar' %}
-        {{ include('vartheme_bs5_educare:bootstrap-icon', {
-          icon: icon,
-          icon_size: 'fs-5',
-          attributes: create_attribute().addClass(panel_icon_classes),
-        }, with_context = false) }}
+        <i class="bi bi-{{ icon }} {{ panel_icon_classes|join(' ') }}" aria-hidden="true"></i>
       {% endif %}
       {% if has_content %}
         {{ panel_content }}
@@ -175,11 +167,7 @@
       {% endif %}
       {% if panel == 'bar' %}
         <button{{ close_attributes }}>
-          {{ include('vartheme_bs5_educare:bootstrap-icon', {
-            icon: 'x-lg',
-            icon_size: 'fs-6',
-            attributes: create_attribute().addClass('icon-toggle__close-icon'),
-          }, with_context = false) }}
+          <i class="bi bi-x-lg icon-toggle__close-icon" aria-hidden="true"></i>
         </button>
       {% endif %}
     </div>

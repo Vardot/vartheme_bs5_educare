@@ -91,7 +91,7 @@
     z-index: 1;
     width: #{$spacer}; // 1rem
     height: #{$spacer};
-    color: var(--bs-dark);
+    color: var(--bs-body-color);
     transform: rotate(-45deg);
     transition: transform var(--mega-menu-hover-duration) var(--mega-menu-hover-easing);
   }

@@ -191,6 +191,9 @@ $btn-link-disabled-color: $navy-600;
 $btn-close-color: $navy-600;
 $btn-close-opacity: 1;
 
+$navbar-toggler-font-size: 1rem;
+$navbar-light-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='#{$navy-600}' d='M4 9h16v1.67H4zM4 13.33h16V15H4z'/></svg>");
+
 // Override the color and decoration of links. Educare navy, not Bootstrap blue.
 $link-color: $navy-600;
 $link-hover-color: $navy-600;

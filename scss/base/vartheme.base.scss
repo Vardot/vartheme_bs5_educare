@@ -323,13 +323,8 @@ header[role="banner"] .navbar-nav {
   gap: 0.25rem;
 }
 
-// Open state: the hamburger becomes a close (X) glyph. The toggler icon is a
-// background image, so the open state swaps the image — Bootstrap Icons' `x-lg`
-// path, tinted with the body color, escaped the way Bootstrap escapes its own
-// inline SVGs. Bootstrap's Collapse plugin keeps `aria-expanded` in step with
-// the menu, so the state reads off the attribute rather than a class this
-// markup does not ship with.
-$header-toggler-close-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$body-color}'><path d='M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z'/></svg>");
+// The button of an open menu shows a cross.
+$header-toggler-close-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='#{$body-color}' stroke-width='1.67' stroke-linecap='round' d='m7 7 10 10M17 7 7 17'/></svg>");
 
 header[role="banner"] .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   background-image: escape-svg($header-toggler-close-icon);
@@ -352,10 +347,10 @@ header[role="banner"] .navbar-toggler {
   }
 }
 
-// Desktop (xl+): wider gap between items.
+// Between the links from xl on: this gap and the padding of both links.
 @include media-breakpoint-up(xl) {
   header[role="banner"] .navbar-nav {
-    gap: 1.5rem;
+    gap: $spacer;
   }
 }
 
@@ -399,9 +394,9 @@ header[role="banner"] .block-language {
 header[role="banner"] .nav-link {
   position: relative;
   padding: 0.625rem 0;
-  color: #050833 var(--bs-text-dark);
-  font-size: 0.875;
-  line-height: 1.4;
+  color: var(--bs-body-color);
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
   text-decoration: none;
 
   &:hover,
@@ -830,7 +825,7 @@ footer.footer {
       align-items: center;
       margin: 0;
       // Center the pills on the line of the title: font size x line height.
-      min-block-size: $h1-font-size * 1.2;
+      min-block-size: $h2-font-size * 1.2;
     }
   }
 }
