@@ -1,0 +1,15 @@
+@import "../../defaults"; // Global component defaults.
+
+// The suffix stands at the top of the number, a little paler.
+.figure__suffix {
+  top: 0;
+  margin-block-start: 1rem;
+  opacity: 0.65;
+  font-size: 1.25rem;
+  line-height: $line-height-base;
+
+  @include media-breakpoint-down(md) {
+    margin-block-start: 0.75rem;
+    font-size: 1.125rem;
+  }
+}

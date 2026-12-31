@@ -34,7 +34,7 @@ Use this component when you need a stacked media card that can:
 
 - `media_position`: `top` or `bottom`; defaults to `top`
 - `media_image`: Canvas image object (`src`, `alt`, `width`, `height`)
-- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`; defaults to `ratio-16x9`
+- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-16x10`, `ratio-3x2`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`, `ratio-16x5`; defaults to `ratio-16x10`
 - `fit`: image fit — `object-fit-cover` or `object-fit-contain`; defaults to `object-fit-cover`
 
 ### Appearance

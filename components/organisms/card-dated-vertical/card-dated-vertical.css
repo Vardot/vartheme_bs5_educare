@@ -1,4 +1,5 @@
 .card-dated-vertical {
+  min-height: 7rem;
   padding: 2rem 1.5rem;
 }
 
@@ -6,7 +7,14 @@
   z-index: 99;
 }
 
+.card-dated-vertical__date {
+  min-width: 2.5rem;
+  margin-inline-end: 2rem;
+  row-gap: 0.125rem;
+}
+
 .card-dated-vertical__day {
+  letter-spacing: -0.02em;
   font-size: 1.625rem;
 }
 

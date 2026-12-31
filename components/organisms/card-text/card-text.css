@@ -2,6 +2,19 @@
   z-index: 99;
 }
 
+.card-text.h-100 > .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text.h-100 > .card-body > :first-child:not(:only-child) {
+  margin-block-end: auto;
+}
+
+.card-text.h-100 > .card-body > .btn {
+  align-self: flex-start;
+}
+
 .card-text__icon {
   --icon-max-width: 3rem;
 

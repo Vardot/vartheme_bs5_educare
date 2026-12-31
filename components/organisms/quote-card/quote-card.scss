@@ -5,11 +5,26 @@
     z-index: 99;
   }
 
+  // The mark stands at the top, the quote and its author at the bottom.
+  &.h-100 > .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    > .quote-card__icon {
+      margin-block-end: auto !important;
+    }
+
+    > .quote-card__icon + .quote-card__description {
+      margin-block-start: $spacer * 0.5;
+    }
+  }
+
   // --- Optional icon --------------------------------------------------------
 
   // Icon wrapper: constrains the uploaded image to the chosen size.
   &__icon {
-    --icon-max-inline-size: 2.5rem; // 40 px default (icon-md)
+    --icon-max-inline-size: 1.5rem;
     line-height: 0; // collapse any descendant inline spacing
 
     figure {
@@ -26,13 +41,13 @@
 
   // --- Description ------------------------------------------------------------
   &__description {
-    font-size: #{$font-size-base * 1.125};
-    line-height: $line-height-base;
+    font-size: $font-size-sm;
+    line-height: 1.35;
   }
 
   // --- Author -------------------------------------------------------------------
   &__author {
-    font-size: #{$font-size-base * .875};
-    opacity: .75;
+    color: var(--bs-secondary-color);
+    font-size: 0.75rem;
   }
 }

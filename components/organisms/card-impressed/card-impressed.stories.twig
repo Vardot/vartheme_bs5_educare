@@ -30,14 +30,17 @@
     ratio: {
       name: 'Image ratio (crop)',
       description: 'Keeps consistent image shapes.',
-      defaultValue: 'ratio-16x9',
+      defaultValue: 'ratio-16x10',
       control: 'select',
       options: {
         "'Auto (no crop)'": 'ratio-auto',
         "'Wide (16:9)'": 'ratio-16x9',
+        "'Wide (16:10)'": 'ratio-16x10',
+        "'Photo (3:2)'": 'ratio-3x2',
         "'Standard (4:3)'": 'ratio-4x3',
         "'Square (1:1)'": 'ratio-1x1',
         "'Ultra-wide (21:9)'": 'ratio-21x9',
+        "'Banner (16:5)'": 'ratio-16x5',
       },
     },
     fit: {
@@ -148,29 +151,26 @@
       width: 800,
       height: 600,
     },
-    ratio: 'ratio-16x9',
+    ratio: 'ratio-16x10',
     fit: 'object-fit-cover',
-    card_border: true,
-    background_color: 'bg-white',
-    padded: true,
-    box_shadow: 'shadow-sm',
-    corner_style: 'rounded-3',
+    card_border: false,
+    background_color: 'bg-transparent',
+    padded: false,
+    box_shadow: 'shadow-none',
+    corner_style: 'rounded-0',
     equal_height: false,
-    stretched_link: false,
-    link_url: '',
+    stretched_link: true,
+    link_url: '#',
     link_target: 'default',
   },
 } %}
 {% embed 'vartheme_bs5_educare:card-impressed' with _context %}
+  {% block overlay %}
+    {{ include('vartheme_bs5_educare:taxonomy', { label: 'Taxonomy', size: 'taxonomy-sm' }, with_context: false) }}
+  {% endblock %}
   {% block content %}
-    <div class="d-flex flex-column gap-2">
-      <h3 class="h5 m-0">Impressed Card</h3>
-      <p class="m-0 text-muted">A stacked card with an optional media area, media overlay slot, and content slot.</p>
-      <div class="d-flex gap-2">
-        <span class="badge text-bg-primary">Badge</span>
-        <span class="badge text-bg-secondary">Tag</span>
-      </div>
-    </div>
+    <p class="text-muted mb-0 small">05 June, 2025</p>
+    <h3 class="h5">Lorem ipsum dolor sit amet</h3>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -185,13 +185,13 @@
       width: 800,
       height: 600,
     },
-    ratio: 'ratio-16x9',
+    ratio: 'ratio-16x10',
     fit: 'object-fit-cover',
     card_border: true,
     background_color: 'bg-body',
     padded: true,
     box_shadow: 'shadow',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',
@@ -221,8 +221,8 @@
     card_border: true,
     background_color: 'bg-white',
     padded: true,
-    box_shadow: 'shadow-sm',
-    corner_style: 'rounded-3',
+    box_shadow: 'shadow-none',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',
@@ -253,7 +253,7 @@
     background_color: 'bg-white',
     padded: true,
     box_shadow: 'shadow-lg',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: true,
     link_url: 'https://example.com',
@@ -278,13 +278,13 @@
       width: 800,
       height: 600,
     },
-    ratio: 'ratio-16x9',
+    ratio: 'ratio-16x10',
     fit: 'object-fit-cover',
     card_border: true,
     background_color: 'bg-light',
     padded: true,
-    box_shadow: 'shadow-sm',
-    corner_style: 'rounded-3',
+    box_shadow: 'shadow-none',
+    corner_style: 'rounded-0',
     equal_height: true,
     stretched_link: false,
     link_url: '',
@@ -309,13 +309,13 @@
       width: 800,
       height: 600,
     },
-    ratio: 'ratio-16x9',
+    ratio: 'ratio-16x10',
     fit: 'object-fit-cover',
     card_border: true,
     background_color: 'bg-white',
     padded: true,
-    box_shadow: 'shadow-sm',
-    corner_style: 'rounded-3',
+    box_shadow: 'shadow-none',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',

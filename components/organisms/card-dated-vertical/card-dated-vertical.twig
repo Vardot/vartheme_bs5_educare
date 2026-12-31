@@ -81,7 +81,7 @@
 {% set date = date|default('') %}
 {% set title = title|default('') %}
 {% set heading_level = heading_level|default('h5') %}
-{% set title_size = title_size|default('') %}
+{% set title_size = title_size|default('h5', true) %}
 
 {# Variables: boolean props.
  # SDC validates `type: boolean` props and applies their schema defaults,
@@ -136,20 +136,19 @@
   'align-items-center',
   'text-center',
   'flex-shrink-0',
-  (padded ? 'me-4' : 'me-3'),
 ] %}
 {% if not date_attributes %}
   {% set date_attributes = create_attribute() %}
 {% endif %}
 {% set date_attributes = date_attributes.addClass(date_classes) %}
 
-{% set date_day_classes = ['card-dated-vertical__day', 'd-block', 'fw-bold', 'lh-1'] %}
+{% set date_day_classes = ['card-dated-vertical__day', 'd-block', 'fw-semibold', 'lh-1'] %}
 {% if not date_day_attributes %}
   {% set date_day_attributes = create_attribute() %}
 {% endif %}
 {% set date_day_attributes = date_day_attributes.addClass(date_day_classes) %}
 
-{% set date_month_classes = ['card-dated-vertical__month', 'd-block', 'text-uppercase', 'lh-1', 'mt-1'] %}
+{% set date_month_classes = ['card-dated-vertical__month', 'd-block', 'text-uppercase', 'lh-1'] %}
 {% if not date_month_attributes %}
   {% set date_month_attributes = create_attribute() %}
 {% endif %}
@@ -161,10 +160,7 @@
 {% endif %}
 {% set content_attributes = content_attributes.addClass(content_classes) %}
 
-{% set title_classes = ['card-dated-vertical__title', 'mb-0', 'text-break'] %}
-{% if title_size is not empty %}
-  {% set title_classes = title_classes|merge([title_size]) %}
-{% endif %}
+{% set title_classes = ['card-dated-vertical__title', title_size, 'mb-0', 'text-break'] %}
 {% if not title_attributes %}
   {% set title_attributes = create_attribute() %}
 {% endif %}

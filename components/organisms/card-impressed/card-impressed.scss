@@ -1,10 +1,49 @@
-/* Impressed Card helpers
-   - Keeps stretched-link overlay working without blocking internal buttons/links.
-   - Component-scoped selectors only.
-*/
+@import "../../defaults"; // Global component defaults.
 
 .card-impressed {
   .stretched-link {
     z-index: 99;
+  }
+
+  .card-body > :is(h2, h3, h4, h5, h6) {
+    margin-bottom: 0;
+  }
+
+  .card-body > .btn {
+    align-self: flex-start;
+  }
+
+  .card-img {
+    img,
+    .card-impressed__icon {
+      transition: 0.35s ease;
+      transition-property: transform, opacity;
+    }
+  }
+
+  // The arrow in the corner of the picture, only on hover or keyboard focus.
+  &__icon {
+    width: $spacer * 2.5;
+    height: $spacer * 2.5;
+    line-height: 0;
+    opacity: 0;
+  }
+
+  &:hover,
+  &:focus-within {
+    .card-img img {
+      transform: scale(1.1);
+    }
+
+    .card-impressed__icon {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-img img,
+    .card-impressed__icon {
+      transition: none;
+    }
   }
 }

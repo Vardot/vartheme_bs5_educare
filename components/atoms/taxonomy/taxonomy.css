@@ -1,0 +1,23 @@
+.taxonomy {
+  --bs-badge-font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+[dir="rtl"] .taxonomy {
+  letter-spacing: normal;
+}
+
+.taxonomy-sm {
+  --bs-badge-padding-y: 0.3125rem;
+  --bs-badge-font-size: 0.625rem;
+  --bs-badge-font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .taxonomy {
+    --bs-badge-padding-y: 0.3125rem;
+    --bs-badge-font-size: 0.625rem;
+    --bs-badge-font-weight: 600;
+  }
+}

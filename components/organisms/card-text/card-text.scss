@@ -5,6 +5,20 @@
     z-index: 99;
   }
 
+  // As high as the cards beside it: the first line at the top, the rest at the bottom.
+  &.h-100 > .card-body {
+    display: flex;
+    flex-direction: column;
+
+    > :first-child:not(:only-child) {
+      margin-block-end: auto;
+    }
+
+    > .btn {
+      align-self: flex-start;
+    }
+  }
+
   // --- Optional icon --------------------------------------------------------
 
   // Icon wrapper: constrains the uploaded image to the chosen size.

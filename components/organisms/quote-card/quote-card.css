@@ -2,8 +2,22 @@
   z-index: 99;
 }
 
+.quote-card.h-100 > .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.quote-card.h-100 > .card-body > .quote-card__icon {
+  margin-block-end: auto !important;
+}
+
+.quote-card.h-100 > .card-body > .quote-card__icon + .quote-card__description {
+  margin-block-start: 0.5rem;
+}
+
 .quote-card__icon {
-  --icon-max-inline-size: 2.5rem;
+  --icon-max-inline-size: 1.5rem;
 
   line-height: 0;
 }
@@ -20,11 +34,11 @@
 }
 
 .quote-card__description {
-  font-size: 1.125rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
 
 .quote-card__author {
-  opacity: 0.75;
-  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
 }

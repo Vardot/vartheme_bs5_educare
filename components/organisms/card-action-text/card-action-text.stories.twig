@@ -104,10 +104,10 @@
   name: 'Default',
   args: {
     card_border: false,
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-secondary-subtle',
     padded: true,
     box_shadow: 'shadow-none',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',
@@ -116,8 +116,8 @@
 } %}
 {% embed 'vartheme_bs5_educare:card-action-text' with _context %}
   {% block content %}
-    <strong class="d-block h5 mb-4">Title card</strong>
-    <p class="mb-0 opacity-75 small">Description text</p>
+    <strong class="d-block h5">Title card</strong>
+    <p class="mb-0 text-muted small">Description text</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -127,10 +127,10 @@
   name: 'Dark background',
   args: {
     card_border: false,
-    background_color: 'bg-primary',
+    background_color: 'bg-dark',
     padded: true,
     box_shadow: 'shadow-none',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',
@@ -139,8 +139,8 @@
 } %}
 {% embed 'vartheme_bs5_educare:card-action-text' with _context %}
   {% block content %}
-    <strong class="d-block h5 mb-4 text-white">Title card</strong>
-    <p class="mb-0 text-white-50 small">Description text</p>
+    <strong class="d-block h5 text-white">Title card</strong>
+    <p class="mb-0 text-muted small">Description text</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -150,10 +150,10 @@
   name: 'Linked card',
   args: {
     card_border: false,
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-secondary-subtle',
     padded: true,
     box_shadow: 'shadow-none',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: true,
     link_url: 'https://example.com',
@@ -162,8 +162,8 @@
 } %}
 {% embed 'vartheme_bs5_educare:card-action-text' with _context %}
   {% block content %}
-    <strong class="d-block h5 mb-4">Title card</strong>
-    <p class="mb-0 opacity-75 small">Entire card acts as a link via stretched-link.</p>
+    <strong class="d-block h5">Title card</strong>
+    <p class="mb-0 text-muted small">Entire card acts as a link via stretched-link.</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -173,10 +173,10 @@
   name: 'Equal height',
   args: {
     card_border: false,
-    background_color: 'bg-body-tertiary',
+    background_color: 'bg-secondary-subtle',
     padded: true,
     box_shadow: 'shadow-none',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     equal_height: true,
     stretched_link: false,
     link_url: '',
@@ -185,8 +185,8 @@
 } %}
 {% embed 'vartheme_bs5_educare:card-action-text' with _context %}
   {% block content %}
-    <strong class="d-block h5 mb-4">Title card</strong>
-    <p class="mb-0 opacity-75 small">Useful in grid rows — all cards match the tallest sibling.</p>
+    <strong class="d-block h5">Title card</strong>
+    <p class="mb-0 text-muted small">Useful in grid rows — all cards match the tallest sibling.</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}

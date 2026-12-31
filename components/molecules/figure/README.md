@@ -31,7 +31,7 @@ Use this component when you need to:
 ### Appearance
 
 - `background_color`: Bootstrap background utility of the card
-- `number_size`: `display-1` to `display-6`; defaults to `display-1`
+- `number_size`: `display-numbers`, or `display-1` to `display-6`; defaults to `display-numbers`
 - `number_color`, `suffix_color`, `description_color`: Bootstrap text color utilities
 - `description_size`: `fs-1` to `fs-6`; defaults to `fs-6`
 

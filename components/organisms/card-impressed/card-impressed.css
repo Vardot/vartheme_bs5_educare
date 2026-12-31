@@ -1,3 +1,41 @@
 .card-impressed .stretched-link {
   z-index: 99;
 }
+
+.card-impressed .card-body > :is(h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+}
+
+.card-impressed .card-body > .btn {
+  align-self: flex-start;
+}
+
+.card-impressed .card-img img,
+.card-impressed .card-img .card-impressed__icon {
+  transition: 0.35s ease;
+  transition-property: transform, opacity;
+}
+
+.card-impressed__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  opacity: 0;
+  line-height: 0;
+}
+
+.card-impressed:hover .card-img img,
+.card-impressed:focus-within .card-img img {
+  transform: scale(1.1);
+}
+
+.card-impressed:hover .card-impressed__icon,
+.card-impressed:focus-within .card-impressed__icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-impressed .card-img img,
+  .card-impressed .card-impressed__icon {
+    transition: none;
+  }
+}
