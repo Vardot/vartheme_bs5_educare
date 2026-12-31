@@ -485,15 +485,80 @@ header[role="banner"] .dropdown-menu {
   }
 }
 
-// Footer styling - layout + colors are driven by canvas section/group components
-// (bg-primary + text-white via page_region YAML). Override --bs-primary-rgb here
-// so the section's `bg-primary` paints in the Vardot dark blue.
+// The line of a link in the footer grows from its center.
+@mixin footer-link-line {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    height: 0.125rem;
+    background: var(--bs-accent);
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+// Footer: the sections of the page region bring the columns and the background.
 footer.footer {
-  // Footer outer padding: 80px top, 60px bottom.
-  padding-block: 3rem 0rem;
+  // The space between the page and its footer.
+  padding-block: 3.5rem 0;
+
+  // From xl up the footer is a box with the page around it.
+  @include media-breakpoint-up(xl) {
+    padding-inline: 1.25rem;
+    padding-block-end: 1.25rem;
+
+    .bg-edge2edge.bg-edge2edge {
+      --e2e-band: 100%;
+    }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    padding-inline: 2.5rem;
+    padding-block-end: 2.5rem;
+  }
+
+  // Added to the paddings of the sections.
+  .sdc-section__inner {
+    padding-block: 1rem;
+  }
 
   @include media-breakpoint-down(md) {
-    padding-block: 2.5rem 2rem;
+    padding-block-start: 2.5rem;
+
+    section:first-child .sdc-section__inner {
+      padding-block-start: 3.5rem;
+
+      > .row {
+        --bs-gutter-y: 2.5rem;
+      }
+    }
+
+    section:last-child .sdc-section__inner {
+      padding-block-end: 2.75rem;
+    }
+  }
+
+  h2 {
+    margin-block-end: 1rem;
+    font-size: 1.375rem;
+    line-height: 1.5;
+
+    @include media-breakpoint-down(md) {
+      font-size: 1.125rem;
+    }
   }
 
   // The main-menu template wraps in <nav class="navbar navbar-expand-xl">
@@ -609,65 +674,74 @@ footer.footer {
     display: none;
   }
 
-  // Bottom-row secondary menu: small body font, horizontal at right edge.
+  // The links of the bottom row.
   .block-system-menu-blockfooter .navbar-nav,
   .block-system-menu-blockfooter ul.nav {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.9375rem;
+    gap: 1rem;
   }
 
-  .block-system-menu-blockfooter .nav-item a.nav-link {
-    padding: 0;
-    color: var(--bs-emphasis-color);
-    font-weight: 400;
-    font-size: 0.875rem;
-    line-height: 1.4;
+  .rich-text a {
+    @include footer-link-line;
+
+    display: inline-block;
+    font-weight: inherit;
     text-decoration: none;
   }
 
-  .block-system-menu-blockfooter .nav-item a.nav-link:hover,
-  .block-system-menu-blockfooter .nav-item a.nav-link:focus,
-  .block-system-menu-blockfooter .nav-item a.nav-link:active {
-    text-decoration: underline;
+  .block-system-menu-blockfooter .nav-link {
+    @include footer-link-line;
+
+    padding: 0;
+    color: var(--bs-body-color);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
-  // Footer sitemap menu (`secondary`): two grouped columns
-  // (Quicklinks / Support). 2-level menu via `vartheme_bs5_educare:nav` rendered as
-  // always-expanded columns — root link = group heading, children = link list.
+  // The sitemap menu (`secondary`): a list of links, or columns of links when
+  // its items have children.
   .block-system-menu-blocksecondary {
-    // Level-1 row holds the group columns side by side.
     ul.nav.level-1 {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 2rem;
-    }
-
-    // Each root item is a column.
-    > .block__content > ul.nav.level-1 > li.nav-item {
-      display: flex;
       flex-direction: column;
-      min-width: 0;
-    }
+      gap: 1rem;
 
-    // no dropdown affordance.
-    a.nav-link.dropdown-toggle {
-      margin-bottom: 1.5rem;
-      padding: 0;
-      color: var(--bs-body-color);
-      font-weight: 700;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      pointer-events: none; // heading, not interactive
-
-      &::after {
-        display: none; // drop dropdown chevron
+      &:has(.dropdown-menu) {
+        flex-flow: row wrap;
+        align-items: flex-start;
+        gap: 2rem;
       }
     }
 
-    // Child list — always expanded, no dropdown chrome. `!important` +
-    // inset/transform reset defeat Bootstrap dropdown Popper inline styles.
+    .nav-link,
+    .dropdown-item {
+      @include footer-link-line;
+
+      display: inline-block;
+      width: auto;
+      padding: 0;
+      color: var(--bs-body-color);
+      font-weight: 400;
+      font-size: var(--bs-body-font-size);
+      line-height: 1.5;
+      background: none;
+    }
+
+    // The title of a column is no link.
+    .nav-link.dropdown-toggle {
+      margin-block-end: 1.5rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      pointer-events: none;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    // Always open: the reset of the inset and the transform wins over the
+    // inline styles of the dropdown.
     ul.dropdown-menu.level-2 {
       position: static !important;
       inset: auto !important;
@@ -681,72 +755,27 @@ footer.footer {
       background: transparent;
       box-shadow: none;
     }
-
-    a.dropdown-item {
-      position: relative;
-      width: auto;
-      padding: 0;
-      color: var(--bs-body-color);
-      font-weight: 400;
-      font-size: 1.125rem;
-      line-height: 1.5;
-      white-space: nowrap;
-      text-decoration: none;
-      background: transparent;
-      transition: color 0.15s ease-in-out;
-
-      &:hover,
-      &:focus,
-      &:active {
-        text-decoration: none;
-        background: transparent;
-      }
-
-      // Accent underline: grows in from the center on hover/focus — same
-      // mechanic as organisms/nav-menu's .nav-link__underline (the "primary
-      // menu hover effect"), swapped in for the previous static instant-show
-      // bar so the footer's secondary menu matches it.
-      &::after {
-        content: "";
-        position: absolute;
-        top: calc(100% + 2px);
-        left: 50%;
-        width: 100%;
-        height: 0.0625rem;
-        background-color: var(--bs-accent);
-        transform: translateX(-50%) scaleX(0);
-        transform-origin: center;
-        transition: transform 0.35s ease;
-      }
-
-      &:hover::after,
-      &:focus::after {
-        transform: translateX(-50%) scaleX(1);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        &::after {
-          transition: none;
-        }
-      }
-    }
   }
 
-  // Social media menu - 30px rounded icon targets.
+  // Social media menu: icons in boxes of 1.5rem.
   .block-system-menu-blocksocial-media-menu {
+    margin-block-start: 0.5rem;
+
     .navbar-nav,
     ul.nav {
       flex-direction: row;
-      gap: 0.9375rem;
+      gap: 0.5rem;
     }
 
     li.nav-item > a {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 1.875rem;
-      height: 1.875rem;
-      color: var(--bs-body-color);
+      gap: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      padding: 0 !important;
+      color: var(--bs-dark);
       font-size: 0 !important;
       line-height: 0 !important;
       letter-spacing: -9999px !important;
@@ -755,8 +784,7 @@ footer.footer {
       &::before {
         display: inline-block;
         margin: 0;
-        color: var(--bs-body-color);
-        font-size: 1.125rem;
+        font-size: 0.875rem;
         letter-spacing: normal;
       }
 
@@ -765,36 +793,25 @@ footer.footer {
       &:active {
         text-decoration: none;
         color: var(--bs-accent);
-
-        &::before {
-          opacity: 0.85;
-          color: var(--bs-accent);
-        }
       }
     }
   }
 
-  // Copyright line - small body font at bottom right.
   .copyright-text {
-    color: var(--bs-emphasis-color);
+    color: var(--bs-secondary-color);
     font-size: 0.875rem;
-    line-height: 1.4;
+    line-height: 1.5;
 
-    // Powered-by Vardot wordmark sits inline with the text; height is set in
-    // em so it scales with the copyright font-size and stays on the same line.
+    // The logo of the note is as high as its text.
     .powered-by-vardot-logo {
       width: auto;
-      height: 0.875em;
+      height: 1em;
     }
   }
 
-  // Separator between top and bottom footer rows is rendered by a dedicated
-  // html-code section containing an <hr>, so it sits inside the container.
   hr {
     margin: 0;
-    border: 0;
-    border-top: 0.0625rem solid currentColor;
-    opacity: 0.4;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
     opacity: 1;
   }
 }
