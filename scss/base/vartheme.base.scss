@@ -196,17 +196,50 @@ h6:where(:lang(en)),
   text-transform: capitalize;
 }
 
-// A quote written in the editor looks like the Blockquote component.
+// A quote: the Blockquote component, and smaller one written in the editor.
+.blockquote,
 blockquote:not([class]) {
-  padding-inline-start: $spacer * 1.5;
-  border-inline-start: 2px solid var(--bs-secondary);
-  font-size: 1.25em;
-  font-weight: 500;
-  font-style: italic;
+  padding-inline-start: 1.875rem;
+  border-inline-start: 0.125rem solid var(--bs-accent);
+}
+
+blockquote:not([class]) {
+  font-size: 1.25rem;
 
   > :last-child {
     margin-bottom: 0;
   }
+}
+
+// Modals: the title, the text and the buttons share the space around them.
+.modal {
+  @include media-breakpoint-down(md) {
+    --bs-modal-padding: 1.5rem;
+    --bs-modal-header-padding: 2rem 1.5rem 0.5rem;
+  }
+}
+
+.modal-content {
+  box-shadow: 0 0.375rem 1.875rem rgba($black, 0.1);
+}
+
+.modal-title {
+  @include font-size($h4-font-size);
+}
+
+.modal-body {
+  padding-block-start: 0;
+  color: var(--bs-secondary-color);
+  font-size: $font-size-sm;
+
+  &:not(:last-child) {
+    padding-block-end: 1.5rem;
+  }
+}
+
+.modal-footer {
+  justify-content: flex-start;
+  padding-block: 0 1.5rem;
 }
 
 // Change Underline offset for inline links.
@@ -240,7 +273,9 @@ a {
     --bs-btn-padding-x: 0.9375rem;
     --bs-btn-font-size: #{$font-size-sm};
 
-    min-height: 2.75rem;
+    &:not(.btn-close) {
+      min-height: 2.75rem;
+    }
   }
 }
 

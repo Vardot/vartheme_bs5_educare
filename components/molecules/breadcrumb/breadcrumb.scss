@@ -1,118 +1,70 @@
-
 @import "../../defaults";   // Global component defaults.
 
 // Override default bootstrap breadcrumb variables.
-$breadcrumb-font-size: #{$spacer * 0.75};
-$breadcrumb-padding-x: 0.0625rem;
+$breadcrumb-font-size: 0.75rem;
+$breadcrumb-item-padding-x: 0.5rem;
+$breadcrumb-divider-color: var(--bs-body-color);
+$breadcrumb-active-color: inherit;
 
 @import "../../../node_modules/bootstrap/scss/breadcrumb";
 
-// Change default bootstrap breadcrumb style.
-
-// Change the color for text in the breadcrumb.
-//
-// Linked items render through atoms/link as a plain <a> with no color
-// class, so without the nested selector below they'd fall back to
-// Bootstrap's default link color (blue) instead of inheriting this — an
-// element's own explicit color always wins over inheritance from its
-// parent, so `.breadcrumb-item { color: … }` alone only reaches the
-// non-linked (active/current) item, which has no <a> to override it.
 .breadcrumb {
   // The gutter of the first section reaches over it, so its links need to be
   // on top to be clicked.
   position: relative;
   z-index: 3;
-
-  .breadcrumb-item {
-    color: $subtle-text;
-    font-weight: $font-weight-semibold;
-
-    a {
-      color: inherit;
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        text-decoration: underline;
-      }
-    }
-  }
-}
-
-.breadcrumb-item + .breadcrumb-item::before {
   color: $subtle-text;
-}
+  font-weight: $font-weight-semibold;
+  line-height: 1.35;
 
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .breadcrumb {
-      .breadcrumb-item {
-        color: var(--bs-light);
-      }
-    }
+  @include media-breakpoint-down(md) {
+    --bs-breadcrumb-font-size: 0.625rem;
+  }
 
-    .breadcrumb-item + .breadcrumb-item::before {
-      color: var(--bs-light);
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--bs-body-color);
+      text-decoration: underline 0.125rem var(--bs-accent);
+      text-decoration-skip-ink: none;
+      text-underline-offset: 0.35em;
     }
   }
 }
 
-// Change the breadcrumb divider to use bootstrap-icons.
-.breadcrumb-item + .breadcrumb-item::before {
-  font-family: 'bootstrap-icons';
-  font-size: 1.1rem;
-  font-weight: 500;
-  content: quote("\F285");
-}
-[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
-  content: quote("\F284");
-}
-
-// Close the trail with a separator after the last item.
-//
-// The design draws the breadcrumb as `Home > Section >`, with a divider
-// after the final entry leading the eye into the page title below it.
-// Bootstrap only draws dividers BETWEEN items
-// (`.breadcrumb-item + .breadcrumb-item::before`), so the last one needs
-// its own. `:not(.active)` keeps it off the current-page entry: when Drupal
-// does include the current page the trail has arrived, and a separator
-// after it would point at nothing.
-.breadcrumb-item:last-child:not(.active)::after {
-  color: $subtle-text;
-  font-family: 'bootstrap-icons';
-  font-size: 1.1rem;
-  font-weight: 500;
-  content: quote("\F285");
-  padding-inline-start: $breadcrumb-item-padding-x;
-}
-
-[dir="rtl"] .breadcrumb-item:last-child:not(.active)::after {
-  content: quote("\F284");
-}
-
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    .breadcrumb-item:last-child:not(.active)::after {
-      color: var(--bs-light);
-    }
-  }
-}
-
-// Centre the dividers against the labels.
-//
-// The divider glyphs are 1.1rem so they read at the same weight as the
-// labels, but the labels are 0.75rem. Left on the shared text baseline the
-// two never line up — the glyph's taller line box sets the row height and
-// the label ends up sitting low in it. Making the item a flex row centres
-// the ::before divider, the label and the ::after that closes the trail
-// against each other, and `line-height: 1` on the glyphs stops their line
-// box inflating the row.
 .breadcrumb-item {
   display: flex;
   align-items: center;
 }
 
+// The divider is an icon. It also stands after the last link, when the current
+// page is not in the breadcrumb.
 .breadcrumb-item + .breadcrumb-item::before,
 .breadcrumb-item:last-child:not(.active)::after {
-  line-height: 1;
+  @include icon-glyph;
+
+  box-sizing: content-box;
+  width: 0.75rem;
+  color: var(--bs-breadcrumb-divider-color);
+  content: quote("\F285");
+
+  [dir="rtl"] & {
+    content: quote("\F284");
+  }
+}
+
+.breadcrumb-item:last-child:not(.active)::after {
+  padding-inline-start: var(--bs-breadcrumb-item-padding-x);
+}
+
+:is([data-bs-theme="dark"], .bg-dark, .text-bg-dark) .breadcrumb {
+  --bs-breadcrumb-divider-color: var(--bs-white);
+
+  color: $lilac-600;
+
+  a:hover {
+    color: var(--bs-white);
+  }
 }

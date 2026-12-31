@@ -75,6 +75,8 @@
 {% set classes = orientation == 'horizontal'
   ? classes|merge(['justify-content-' ~ alignment])
   : classes %}
+{# Beside a text, the links stay above its section. #}
+{% set classes = classes|merge(placement == 'rail-end' ? ['z-3'] : []) %}
 {% set mobile_visibility_map = {
   'hide_mobile': 'webshare--hide-mobile',
   'mobile_only': 'webshare--mobile-only',

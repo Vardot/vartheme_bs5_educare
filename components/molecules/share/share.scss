@@ -31,7 +31,9 @@
   box-shadow: var(--webshare-button-shadow);
 
   &:hover,
-  &:focus {
+  &:focus-visible {
+    --webshare-icon-color: var(--bs-body-color);
+
     text-decoration: none;
     background: var(--webshare-button-bg-hover);
   }
@@ -53,8 +55,8 @@
   // secondary-bg-subtle, not the stronger secondary-bg — keep the two
   // distinct so a re-skinned secondary palette still tracks correctly.
   --webshare-button-bg: var(--bs-secondary-bg-subtle);
-  --webshare-button-bg-hover: var(--bs-primary-bg-subtle);
-  --webshare-button-bg-active: var(--bs-primary-border-subtle);
+  --webshare-button-bg-hover: var(--bs-accent);
+  --webshare-button-bg-active: var(--bs-accent);
   --webshare-button-color: var(--bs-body-color);
   --webshare-button-radius: #{$border-radius-pill};
   --webshare-button-shadow: none;
@@ -62,8 +64,8 @@
   // ── Heading typography (Bootstrap font variables) ───────────────
   --webshare-heading-color: var(--bs-body-color);
   --webshare-heading-font: var(--bs-body-font-family);
-  --webshare-heading-font-size: 1.125rem;
-  --webshare-heading-font-weight: #{$font-weight-bold};
+  --webshare-heading-font-size: 1rem;
+  --webshare-heading-font-weight: #{$font-weight-normal};
   --webshare-heading-line-height: #{$line-height-base};
 
   // ── Interaction ─────────────────────────────────────────────────
@@ -78,9 +80,6 @@
   --webshare-copied-color: var(--bs-white);
 
   // ── Glyph colour ──────────────────────────────────────────────
-  // Bound to --bs-dark (this theme's brand navy), not --bs-primary —
-  // this theme never overrides Bootstrap's default $primary, so
-  // --bs-primary stays stock Bootstrap blue rather than the brand color.
   --webshare-icon-color: var(--bs-dark);
 
   box-sizing: border-box;

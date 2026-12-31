@@ -89,7 +89,7 @@ $tabs-colors: map-merge(
     --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
     --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
     --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-accent)));
-    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{$dark}));
+    --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #{$body-color}));
   }
 
   > .nav > .nav-item > .nav-link {

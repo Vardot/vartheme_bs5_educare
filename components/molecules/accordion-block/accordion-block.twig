@@ -78,7 +78,7 @@
 {% set has_slot_content  = accordion_content is defined and accordion_content|render|trim is not empty %}
 
 {# Logic: build class lists as arrays. #}
-{% set button_classes = ['accordion-button', 'fw-bold'] %}
+{% set button_classes = ['accordion-button', 'fw-semibold'] %}
 {% if resolved_color %}
   {% set button_classes = button_classes|merge([resolved_color]) %}
 {% endif %}
