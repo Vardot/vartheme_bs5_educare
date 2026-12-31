@@ -18,6 +18,10 @@
   font-size: 1.625rem;
 }
 
+[dir="rtl"] .card-dated-vertical__day {
+  letter-spacing: normal;
+}
+
 .card-dated-vertical__month {
   font-size: 1rem;
 }
