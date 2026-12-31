@@ -17,6 +17,72 @@
   background-color: unset !important;
 }
 
+// Texts are smaller on phones.
+@include media-breakpoint-down(md) {
+  :root {
+    --bs-body-font-size: #{$font-size-sm};
+  }
+}
+
+// The line height of each heading size: on phones, and from tablets on.
+@each $size, $line-heights in (h1: 1.35 1.2, h2: 1.1 1.2, h3: 1.35 1.4, h4: 1.35 1.35, h5: 1.35 1.4, h6: 1.35 1.35) {
+  #{$size},
+  .#{$size} {
+    line-height: nth($line-heights, 1);
+
+    @include media-breakpoint-up(md) {
+      line-height: nth($line-heights, 2);
+    }
+  }
+}
+
+.display-hero {
+  @include media-breakpoint-up(md) {
+    line-height: 1.2;
+  }
+}
+
+.display-numbers {
+  font-weight: $font-weight-medium;
+}
+
+// Large letters stand closer. Arabic letters are joined, so their space stays.
+@include media-breakpoint-up(md) {
+  :is(h1, .h1):not([dir="rtl"] *, .h2, .h3, .h4, .h5, .h6) {
+    letter-spacing: -0.01em;
+  }
+
+  [class*="display-"]:is(h1, h2, h3, h4, h5, h6, p, span):not([dir="rtl"] *, .display-numbers) {
+    letter-spacing: -0.02em;
+  }
+}
+
+// The lists of a text.
+:is(.rich-text, .rich-text-block, .text-formatted) :is(ul, ol):not([class]) {
+  padding-inline-start: 3rem;
+
+  :is(ul, ol) {
+    padding-inline-start: 1.5625rem;
+  }
+
+  ol {
+    list-style-type: lower-alpha;
+
+    ol {
+      list-style-type: lower-roman;
+    }
+  }
+
+  li:not(:first-child),
+  li > :is(ul, ol) {
+    margin-top: $spacer * 0.5;
+  }
+}
+
+ul > li::marker {
+  color: var(--bs-accent);
+}
+
 // Have a margin between field groups in forms.
 .form-group {
   @include margin-bottom(1rem);
@@ -132,13 +198,23 @@ a {
 [data-bs-theme="dark"] {
   --bs-emphasis-color: var(--bs-white);
   --bs-emphasis-color-rgb: #{to-rgb($white)};
+  --bs-secondary-color: #{$lilac-600};
 }
 
 .bg-white,
 .bg-light,
+.bg-body,
+.bg-body-secondary,
+.bg-secondary,
+.bg-tertiary,
+.bg-accent,
+.bg-primary-subtle,
+.bg-secondary-subtle,
+.bg-light-subtle,
 [data-bs-theme="light"] {
-  --bs-emphasis-color: var(--bs-black);
-  --bs-emphasis-color-rgb: #{to-rgb($black)};
+  --bs-emphasis-color: #{$body-emphasis-color};
+  --bs-emphasis-color-rgb: #{to-rgb($body-emphasis-color)};
+  --bs-secondary-color: #{$body-secondary-color};
 }
 
 // Secondary is a light color, so the text on its tint takes the body color.
@@ -663,8 +739,8 @@ footer.footer {
       display: flex;
       align-items: center;
       margin: 0;
-      // Centre the pills on the H1 (.h2) line box: font-size x line-height.
-      min-block-size: $h2-font-size * divide($headings-line-height, 100%);
+      // Center the pills on the line of the title: font size x line height.
+      min-block-size: $h1-font-size * 1.2;
     }
   }
 }

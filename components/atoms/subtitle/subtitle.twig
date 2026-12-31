@@ -76,13 +76,13 @@
 {% set derived_line_color = text_color is not empty ? text_to_border_map[text_color]|default('') : '' %}
 
 {# Logic: root wrapper classes. #}
-{% set classes = ['d-flex', 'align-items-center', 'gap-2']|merge(
+{% set classes = ['sdc-subtitle', 'd-flex', 'align-items-center', 'gap-2']|merge(
   align is not empty ? [align] : []
 ) %}
 {% set attributes = attributes.addClass(classes) %}
 
 {# Logic: text span classes. #}
-{% set text_classes = [font_size]|merge(
+{% set text_classes = ['sdc-subtitle__text', font_size]|merge(
   [text_transform, font_weight, text_color]|filter(v => v is not empty)
 ) %}
 

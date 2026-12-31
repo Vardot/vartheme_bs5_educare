@@ -159,6 +159,7 @@ global-styles:
     theme:
       css/theme/focus.theme.css: {}
       fonts/sora/css/sora.css: {}
+      fonts/inter/css/inter.css: {}
       fonts/dm-mono/css/dm-mono.css: {}
 
 # Vartheme BS5 Educare global scripts library.

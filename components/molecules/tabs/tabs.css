@@ -27,7 +27,7 @@
 .bg-accent,
 .bg-warning {
   --tabs-name-color: var(--bs-link-hover-color);
-  --tabs-pill-bg: #050833;
+  --tabs-pill-bg: #001e6b;
   --tabs-pill-color: #fff;
 }
 
@@ -59,7 +59,7 @@
   --bs-nav-tabs-link-active-color: var(--tabs-active-color, var(--bs-body-color));
   --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-link-active-bg);
   --bs-nav-pills-link-active-bg: var(--tabs-active-bg, var(--tabs-pill-bg, var(--bs-accent)));
-  --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #050833));
+  --bs-nav-pills-link-active-color: var(--tabs-active-color, var(--tabs-pill-color, #001e6b));
 }
 
 .tabs > .nav > .nav-item > .nav-link {
@@ -127,7 +127,7 @@
 
 .tabs--active-bg-secondary {
   --tabs-active-bg: var(--bs-secondary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-secondary {
@@ -145,7 +145,7 @@
 
 .tabs--active-bg-info {
   --tabs-active-bg: var(--bs-info);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-info {
@@ -154,7 +154,7 @@
 
 .tabs--active-bg-warning {
   --tabs-active-bg: var(--bs-warning);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-warning {
@@ -172,7 +172,7 @@
 
 .tabs--active-bg-light {
   --tabs-active-bg: var(--bs-light);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-light {
@@ -190,7 +190,7 @@
 
 .tabs--active-bg-tertiary {
   --tabs-active-bg: var(--bs-tertiary);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-tertiary {
@@ -199,7 +199,7 @@
 
 .tabs--active-bg-accent {
   --tabs-active-bg: var(--bs-accent);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-accent {
@@ -217,7 +217,7 @@
 
 .tabs--active-bg-white {
   --tabs-active-bg: var(--bs-white);
-  --tabs-active-color: #000;
+  --tabs-active-color: #050833;
 }
 
 .tabs--border-white {

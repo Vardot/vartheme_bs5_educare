@@ -1,8 +1,26 @@
 .bs-callout {
-  margin: 1.25rem 0;
-  padding: 1.25rem;
-  border-inline-start: 0.25rem solid var(--bs-gray-300);
+  padding: calc(1.0625rem + 0.25vw);
   background-color: var(--bs-gray-100);
+}
+
+@media (min-width: 1200px) {
+  .bs-callout {
+    padding: 1.25rem;
+  }
+}
+
+.bs-callout {
+  margin: calc(1.0625rem + 0.25vw) 0;
+}
+
+@media (min-width: 1200px) {
+  .bs-callout {
+    margin: 1.25rem 0;
+  }
+}
+
+.bs-callout {
+  border-inline-start: 0.25rem solid var(--bs-gray-300);
 }
 
 .bs-callout:before {
