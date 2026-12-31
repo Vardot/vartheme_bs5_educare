@@ -324,17 +324,17 @@ a {
 }
 
 // The states of a button: a lighter pill, or a pill with only a line.
-@mixin button-states($background, $hover, $line, $hover-line) {
-  --bs-btn-color: #{$color-contrast-dark};
+@mixin button-states($background, $hover, $line, $hover-line, $color: $color-contrast-dark) {
+  --bs-btn-color: #{$color};
   --bs-btn-bg: #{$background};
   --bs-btn-border-color: #{$line};
-  --bs-btn-hover-color: #{$color-contrast-dark};
+  --bs-btn-hover-color: #{$color};
   --bs-btn-hover-bg: #{$hover};
   --bs-btn-hover-border-color: #{$hover-line};
-  --bs-btn-active-color: #{$color-contrast-dark};
+  --bs-btn-active-color: #{$color};
   --bs-btn-active-bg: #{$hover};
   --bs-btn-active-border-color: #{$hover-line};
-  --bs-btn-disabled-color: #{$color-contrast-dark};
+  --bs-btn-disabled-color: #{$color};
   --bs-btn-disabled-bg: #{$background};
   --bs-btn-disabled-border-color: var(--bs-accent);
 }
@@ -346,12 +346,7 @@ a {
 }
 
 .btn-outline-primary {
-  @include button-states(transparent, transparent, var(--bs-border-color), var(--bs-accent));
-
-  --bs-btn-color: var(--bs-emphasis-color);
-  --bs-btn-hover-color: var(--bs-emphasis-color);
-  --bs-btn-active-color: var(--bs-emphasis-color);
-  --bs-btn-disabled-color: var(--bs-emphasis-color);
+  @include button-states(transparent, transparent, var(--bs-border-color), var(--bs-accent), var(--bs-emphasis-color));
 
   color: var(--bs-emphasis-color);
 
@@ -359,6 +354,12 @@ a {
   &:is(:hover, :active, .active):not(:disabled, .disabled) {
     box-shadow: inset 0 0 0 var(--bs-border-width) var(--bs-btn-hover-border-color);
   }
+}
+
+// The link colors of the page, also for light boxes inside dark ones.
+:root {
+  --vartheme-link-color: var(--bs-link-color);
+  --vartheme-link-hover-color: var(--bs-link-hover-color);
 }
 
 // Auto-adapt foreground colors based on parent background context.
@@ -372,7 +373,9 @@ a {
   --bs-emphasis-color: var(--bs-white);
   --bs-emphasis-color-rgb: #{to-rgb($white)};
   --bs-secondary-color: #{$lilac-600};
+  --bs-link-color: var(--bs-white);
   --bs-link-color-rgb: #{to-rgb($white)};
+  --bs-link-hover-color: var(--bs-white);
   --bs-link-hover-color-rgb: #{to-rgb($white)};
 }
 
@@ -392,6 +395,11 @@ a {
   --bs-secondary-color: #{$body-secondary-color};
   --bs-link-color-rgb: #{to-rgb($link-color)};
   --bs-link-hover-color-rgb: #{to-rgb($link-hover-color)};
+
+  &:not(:root) {
+    --bs-link-color: var(--vartheme-link-color);
+    --bs-link-hover-color: var(--vartheme-link-hover-color);
+  }
 }
 
 // Secondary is a light color, so the text on its tint takes the body color.
@@ -622,8 +630,8 @@ footer.footer {
     padding-block-end: 2.5rem;
   }
 
-  // Added to the paddings of the sections.
-  .sdc-section__inner {
+  // Added to the paddings of the sections, not of those inside them.
+  .sdc-section__inner:not(.sdc-section__inner *) {
     padding-block: 1rem;
   }
 
@@ -631,14 +639,16 @@ footer.footer {
     padding-block-start: 2.5rem;
 
     section:first-child .sdc-section__inner {
-      padding-block-start: 3.5rem;
+      &:not(.sdc-section__inner *) {
+        padding-block-start: 3.5rem;
+      }
 
       > .row {
         --bs-gutter-y: 2.5rem;
       }
     }
 
-    section:last-child .sdc-section__inner {
+    section:last-child .sdc-section__inner:not(.sdc-section__inner *) {
       padding-block-end: 2.75rem;
     }
   }

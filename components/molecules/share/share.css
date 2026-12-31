@@ -173,6 +173,10 @@
   fill: var(--webshare-icon-color);
 }
 
+.webshare__item svg:has(> rect) {
+  scale: 1.25;
+}
+
 .webshare__item svg rect {
   fill: transparent;
 }

@@ -53,6 +53,7 @@
   transform: rotate(-45deg);
   font-size: var(--arrow-size);
   line-height: 1;
+  -webkit-text-stroke: 0.03em;
 }
 
 :where([dir="rtl"]) .card-dated-vertical__icon-glyph {
