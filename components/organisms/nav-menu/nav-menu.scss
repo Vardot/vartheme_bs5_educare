@@ -45,7 +45,6 @@
     width: #{$spacer}; // 1rem
     height: #{$spacer};
     flex-shrink: 0;
-    color: var(--bs-dark);
     transform: rotate(0deg);
     transition: transform 0.35s ease;
 
@@ -59,10 +58,10 @@
     transform: rotate(180deg);
   }
 
-  // From xl up an open item's underline is the dark active line, not the hover accent.
+  // From xl up the line of an open item and of the current page is dark.
   @include media-breakpoint-up(xl) {
     .nav-link.is-active .nav-link__underline {
-      background: var(--bs-dark);
+      background: $dark-border;
     }
   }
 

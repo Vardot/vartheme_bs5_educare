@@ -17,7 +17,7 @@
   --icon-toggle-bar-max-width: 45rem;
   --icon-toggle-bar-brand-gap: 2rem;
   --icon-toggle-bar-unmeasured-available: 47rem;
-  --icon-toggle-bar-gap: 0.5rem;
+  --icon-toggle-bar-gap: 0.3125rem;
   --icon-toggle-bar-page-padding: 1rem;
   --icon-toggle-bar-font-size: 0.875rem;
   --icon-toggle-bar-line-height: 1.5;
@@ -67,9 +67,29 @@
   background: var(--icon-toggle-button-bg-hover);
 }
 
-.icon-toggle__icon {
+.icon-toggle__icon,
+.icon-toggle__panel-icon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-toggle-bar-icon-size);
+  height: var(--icon-toggle-bar-icon-size);
+  text-align: center;
+  font-family: bootstrap-icons;
+  font-size: 1.25rem;
+  font-weight: 400;
   line-height: 1;
+  -webkit-text-stroke: 0.02em;
+}
+
+.icon-toggle__icon.bi-x-lg,
+.icon-toggle__close-icon {
+  text-align: center;
+  font-family: bootstrap-icons;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-text-stroke: 0.04em;
 }
 
 .icon-toggle--labelled .icon-toggle__button {
@@ -79,8 +99,16 @@
   padding-inline: var(--icon-toggle-label-padding-inline);
 }
 
+@media (min-width: 1200px) {
+  .icon-toggle--labelled .icon-toggle__button {
+    color: var(--icon-toggle-bar-subtle-color);
+    padding-inline: 0;
+  }
+}
+
 .icon-toggle__label {
-  line-height: 1;
+  font-size: var(--icon-toggle-bar-font-size);
+  line-height: var(--icon-toggle-bar-line-height);
 }
 
 .icon-toggle__panel {
@@ -141,9 +169,6 @@
 
 @media (min-width: 1200px) {
   .icon-toggle--panel-bar {
-    --icon-toggle-bar-height: 3.5rem;
-    --icon-toggle-bar-padding-block: 1rem;
-    --icon-toggle-bar-padding-inline: 1rem;
     --icon-toggle-bar-border-color: var(--bs-border-color);
   }
 }
@@ -192,18 +217,9 @@
   padding-inline: var(--icon-toggle-bar-padding-inline);
 }
 
-.icon-toggle--panel-bar .icon-toggle__panel-inner:focus-within {
-  border-block-end: 1px solid var(--icon-toggle-button-color);
-}
-
 .icon-toggle--panel-bar .icon-toggle__panel-icon {
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: var(--icon-toggle-bar-icon-size);
-  height: var(--icon-toggle-bar-icon-size);
-  color: var(--icon-toggle-button-color);
-  line-height: 1;
+  color: var(--icon-toggle-bar-subtle-color);
 }
 
 .icon-toggle--panel-bar .icon-toggle__close {

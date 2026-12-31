@@ -87,14 +87,11 @@ $icon-toggle-bar-page-padding: $spacer;
   // Stands in when there is nothing to measure (JS off): max width plus the gap
   // above, so the cap resolves to the max width and never bites.
   --icon-toggle-bar-unmeasured-available: #{$spacer * 47};
-  --icon-toggle-bar-gap: #{$spacer * 0.5};
+  --icon-toggle-bar-gap: #{$spacer * 0.3125};
   --icon-toggle-bar-page-padding: #{$icon-toggle-bar-page-padding};
   --icon-toggle-bar-font-size: #{$font-size-sm};
   --icon-toggle-bar-line-height: #{$line-height-base};
   --icon-toggle-bar-padding-block: #{$spacer * 0.5};
-  // Below xl the band is a page-width block with its own page padding; from xl
-  // up it opens over the header row and keeps its own inline breathing room
-  // instead of butting the glyphs against the menu it covers.
   --icon-toggle-bar-padding-inline: 0;
   // Motion: the band wipes open from the trigger and fades with it.
   --icon-toggle-bar-motion-duration: 220ms;
@@ -149,9 +146,21 @@ $icon-toggle-bar-page-padding: $spacer;
     }
   }
 
-  &__icon {
+  &__icon,
+  &__panel-icon {
+    @include icon-glyph($spacer * 1.25, 0.02em);
+
     display: inline-flex;
-    line-height: 1;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-toggle-bar-icon-size);
+    height: var(--icon-toggle-bar-icon-size);
+  }
+
+  // A cross is smaller in its box.
+  &__icon.bi-x-lg,
+  &__close-icon {
+    @include icon-glyph($spacer, 0.04em);
   }
 
   // With a visible label the trigger stops being a square icon hit area and
@@ -161,10 +170,16 @@ $icon-toggle-bar-page-padding: $spacer;
     width: auto;
     padding-inline: var(--icon-toggle-label-padding-inline);
     border-radius: var(--icon-toggle-panel-radius);
+
+    @include media-breakpoint-up(xl) {
+      padding-inline: 0;
+      color: var(--icon-toggle-bar-subtle-color);
+    }
   }
 
   &__label {
-    line-height: 1;
+    font-size: var(--icon-toggle-bar-font-size);
+    line-height: var(--icon-toggle-bar-line-height);
   }
 
   // Bootstrap's Dropdown toggles `show`; the panel's own box comes from
@@ -250,13 +265,8 @@ $icon-toggle-bar-page-padding: $spacer;
     transform: translateY(-50%);
   }
 
-  // From xl up the band opens across the header row: it takes the row's height
-  // and its own inline padding so the glyphs clear the menu it covers.
+  // Across the header row the line is the subtle border.
   @include media-breakpoint-up(xl) {
-    --icon-toggle-bar-height: #{$spacer * 3.5};
-    --icon-toggle-bar-padding-block: #{$spacer};
-    --icon-toggle-bar-padding-inline: #{$spacer};
-    // Across the header row the line is the subtle border.
     --icon-toggle-bar-border-color: var(--bs-border-color);
   }
 
@@ -311,21 +321,11 @@ $icon-toggle-bar-page-padding: $spacer;
     overflow: hidden;
     border-block-end: var(--icon-toggle-bar-border-width) solid
       var(--icon-toggle-bar-border-color);
-
-    // The field drops its own focus box; the line darkens instead.
-    &:focus-within {
-      border-block-end: $border-width solid var(--icon-toggle-button-color);
-    }
   }
 
   .icon-toggle__panel-icon {
     flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: var(--icon-toggle-bar-icon-size);
-    height: var(--icon-toggle-bar-icon-size);
-    color: var(--icon-toggle-button-color);
-    line-height: 1;
+    color: var(--icon-toggle-bar-subtle-color);
   }
 
   .icon-toggle__close {
