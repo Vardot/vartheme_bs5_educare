@@ -195,15 +195,20 @@
 
   .js-form-type-radio {
     display: flex;
-    gap: 0.5em;
+    gap: $spacer * 0.5;
     align-items: flex-start;
-    margin-bottom: $spacer * 0.125;
+    margin-bottom: $form-check-margin-bottom;
+
+    // The button stands in the middle of the first line.
+    .form-check-input {
+      margin-top: ($input-font-size * $line-height-base - $form-check-input-width) * 0.5;
+    }
   }
 
   .js-form-type-radio label {
     margin-bottom: 0;
     color: inherit;
-    font-size: inherit;
+    font-size: $input-font-size;
     line-height: inherit;
   }
 }

@@ -16,6 +16,13 @@
   }
 }
 
+/* On phones the lines of a second heading are too close for Arabic letters. */
+@include media-breakpoint-down(md) {
+  :where([dir="rtl"]) :is(h2, .h2) {
+    line-height: 1.2;
+  }
+}
+
 /* Directional icons point along the reading direction. */
 [dir="rtl"] {
   [class*="bi-arrow-"]:not([class*="clockwise"], .bi-arrow-repeat),
