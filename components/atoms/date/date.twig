@@ -41,18 +41,20 @@
 {# Logic: optional utility classes, only when set. #}
 {% set size_classes = size is defined and size is not empty ? [size] : [] %}
 {% set text_color_classes = text_color is not empty ? [text_color] : [] %}
+{# A date as large as a title is as bold as one. #}
+{% set weight_classes = size|default('') in ['fs-1', 'fs-2', 'fs-3', 'fs-4', 'fs-5'] ? ['fw-semibold'] : [] %}
 
 {# Logic: merge all classes as arrays. #}
 {% set classes = [
   'vb-date',
   'gap-2',
-]|merge(size_classes)|merge(text_color_classes) %}
+]|merge(size_classes)|merge(weight_classes)|merge(text_color_classes) %}
 
 {% set attributes = attributes.addClass(classes) %}
 {% set attributes = attributes.setAttribute('datetime', date) %}
 
 {# Logic: the pattern is translatable so a language can reorder day and month. #}
-{% set date_format = 'M j, Y'|t({}, {'context': 'PHP date format'}) ~ '' %}
+{% set date_format = 'd F, Y'|t({}, {'context': 'PHP date format'}) ~ '' %}
 
 {# Print the HTML: format_date names the month in the interface language. #}
 <time{{ attributes }}>{{ date|date('U')|format_date('custom', date_format) }}</time>

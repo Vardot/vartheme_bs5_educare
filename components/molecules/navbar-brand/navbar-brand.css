@@ -13,7 +13,7 @@
 
   header .navbar-toggler {
     position: absolute;
-    top: var(--bs-gutter-y, 0);
+    top: calc(var(--bs-gutter-y, 0) + 0.25rem);
     inset-inline-end: 0;
   }
 }

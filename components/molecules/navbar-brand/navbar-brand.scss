@@ -38,7 +38,7 @@
     // column compensates with matching `padding-top` — so `top: 0` here
     // would land `--bs-gutter-y` (1rem, from this row's `gy-3`) above the
     // logo instead of level with it.
-    top: var(--bs-gutter-y, 0);
+    top: calc(var(--bs-gutter-y, 0) + #{$spacer * 0.25});
     right: 0;
   }
 }

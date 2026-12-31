@@ -7,7 +7,7 @@ A semantic date display that renders an ISO 8601 date inside a `<time>` element 
 Use this component when you need a machine-readable, accessible date that can:
 
 - render an ISO 8601 date (`YYYY-MM-DD`) inside a `<time datetime="...">` element
-- show the date as human-readable visible text (`M j, Y`, e.g. `Jan 31, 2025`)
+- show the date as human-readable visible text (`d F, Y`, e.g. `31 January, 2025`)
 - default to today's date when no date is provided
 - apply a Bootstrap text color utility
 - optionally apply a Bootstrap font-size utility
@@ -62,6 +62,6 @@ Minimal usage (defaults to today's date and `text-body`):
 
 ## Notes
 
-- The `datetime` attribute carries the raw ISO value while the visible text is formatted as `M j, Y`.
+- The `datetime` attribute carries the raw ISO value while the visible text is formatted as `d F, Y`.
 - The base classes `vb-date` and `gap-2` are always applied; `text_color` and `size` are merged in only when set.
 - When `date` is empty, the template falls back to the current date.
