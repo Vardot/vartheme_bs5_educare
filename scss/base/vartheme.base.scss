@@ -85,7 +85,37 @@ ul > li::marker {
 
 // Have a margin between field groups in forms.
 .form-group {
-  @include margin-bottom(1rem);
+  margin-bottom: $spacer * 1.5;
+}
+
+.form-check-label {
+  font-size: $input-font-size;
+}
+
+.form-switch .form-check-input {
+  border-color: var(--bs-border-color);
+}
+
+// Drupal core gives text fields the class of a note.
+.form-control.form-text {
+  margin-top: 0;
+}
+
+textarea.form-control {
+  padding-block: calc(#{$spacer * 0.5} - var(--bs-border-width));
+
+  &:disabled {
+    background-color: var(--bs-secondary-bg-subtle);
+  }
+}
+
+// A select without a choice looks like an empty field.
+.form-select:has(> option:is([value=""], [value="All"], [value="_none"]):checked) {
+  color: $input-placeholder-color;
+
+  > option {
+    color: var(--bs-body-color);
+  }
 }
 
 // Required-field marker. Use a plain text asterisk coloured with the ready
@@ -99,7 +129,9 @@ ul > li::marker {
     content: '*';
     margin-inline: 0.25em;
     color: var(--bs-danger);
+    font-weight: 700;
     line-height: 1;
+    vertical-align: 0.25em;
   }
 }
 
@@ -917,6 +949,53 @@ footer.footer {
 .alert:focus,
 .webform-confirmation:focus {
   outline: 0;
+}
+
+// Fields of a webform beside each other.
+@include media-breakpoint-up(md) {
+  .webform-flexbox {
+    margin: 0 ($spacer * -0.5) ($spacer * 1.5);
+  }
+
+  .webform-flex--container {
+    margin-inline: $spacer * 0.5;
+  }
+}
+
+// The counter of a webform field is a note.
+.text-count-wrapper {
+  margin-top: $form-text-margin-top;
+  color: $form-text-color;
+  font-size: $form-text-font-size;
+}
+
+// The phone field: flag, chevron, number.
+.iti--separate-dial-code .iti__selected-flag {
+  background-color: transparent;
+}
+
+.iti__selected-dial-code {
+  order: 1;
+  font-size: $input-font-size;
+}
+
+.iti__arrow {
+  width: auto;
+  height: auto;
+  margin-inline-start: $spacer * 0.5;
+  border: 0;
+  color: var(--bs-body-color);
+
+  &::before {
+    @include icon-glyph;
+
+    display: block;
+    content: '\F282';
+  }
+
+  &--up::before {
+    content: '\F286';
+  }
 }
 
 // The text of a checkbox or radio button stands beside its box, also when it

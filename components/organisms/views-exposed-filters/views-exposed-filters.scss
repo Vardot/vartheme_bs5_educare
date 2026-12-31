@@ -14,15 +14,11 @@
 
 .views-exposed-filters .views-exposed-form,
 .views-exposed-form.bef-exposed-form {
-  // ── Tokens (all derived from this theme's Bootstrap tokens) ──
   --views-exposed-filters-gap: #{$spacer};
   --views-exposed-filters-margin-block-end: #{$spacer * 2};
   --views-exposed-filters-search-basis: #{$spacer * 16};
   --views-exposed-filters-search-min-width: #{$spacer * 12};
   --views-exposed-filters-select-basis: #{$spacer * 16.4375};
-  --views-exposed-filters-input-bg: var(--bs-white); // White field surface, distinct from the warm page bg.
-  --views-exposed-filters-input-border: var(--bs-border-color);
-  --views-exposed-filters-input-radius: var(--bs-border-radius-sm);
 
   display: flex;
   flex-wrap: wrap;
@@ -46,10 +42,10 @@
 
   > [class*="form-item-search"] input[type="text"],
   > .js-form-type-textfield input[type="text"] {
-    padding-left: #{$spacer * 2.25}; // room for the search icon
-    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23001D38%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
+    padding-inline-start: #{$spacer * 2.1875}; // room for the search icon
+    background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23050833%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: left #{$spacer} center;
+    background-position: left #{$spacer * 0.75} center;
     background-size: #{$spacer * 0.875};
   }
 
@@ -128,94 +124,41 @@
     }
   }
 
-  label {
-    margin-bottom: #{$spacer * 0.5};
-    color: var(--bs-tertiary-color);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-
-  .form-text,
-  .form-select,
-  input[type="text"],
-  select {
-    width: 100%;
-    padding: #{$spacer * 0.75} #{$spacer};
-    transition:
-      border-color 0.15s ease-in-out,
-      box-shadow 0.15s ease-in-out;
-    color: $subtle-text;
-    border: var(--bs-border-width) solid var(--views-exposed-filters-input-border);
-    border-radius: var(--views-exposed-filters-input-radius);
-    background-color: var(--views-exposed-filters-input-bg);
-    font-size: #{$spacer * 0.875}; // 14px.
-    line-height: 1.5;
-
-    &::placeholder {
-      color: $subtle-text; // Same "text/dark-subtle-text" token as the input text.
-    }
-
-    &:focus {
-      --views-exposed-filters-input-border: var(--bs-dark);
-    }
-  }
-
   .form-actions {
     display: flex;
     align-items: center;
+    min-height: $spacer * 2.8125;
     margin: 0;
-    height: #{$spacer * 3.125};
-    gap: #{$spacer * 1.5};
+    gap: $spacer * 1.5;
   }
 
-  // Apply Filter: navy, bold, uppercase text action with a visible underline
-  // on hover/focus (an AA-legible cue, not an opacity-only fade).
+  // Buttons without a box.
   .form-submit {
-    min-height: #{$spacer * 2.5}; // A comfortable tap target around the text action.
-    padding: 0;
-    transition:
-      color 0.15s ease-in-out,
-      text-decoration-color 0.15s ease-in-out;
-    color: var(--bs-dark); // Navy Apply action (dark-text token), AA ~19:1 on the page bg.
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.35;
-    text-decoration: none;
-    text-transform: uppercase; // Design renders Apply Filter uppercase.
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    --bs-btn-border-width: 0;
+    --bs-btn-font-size: #{$btn-font-size};
+    --bs-btn-color: var(--bs-emphasis-color);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: var(--bs-emphasis-color);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-color: var(--bs-emphasis-color);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-disabled-bg: transparent;
 
-    &:hover,
-    &:focus {
-      color: var(--bs-dark);
-      background: transparent;
-      text-decoration: underline; // Visible AA hover/focus cue.
-    }
+    min-height: 0;
+    border-radius: 0;
 
-    &:focus-visible {
-      @include focus-ring;
+    // An input has no ::after, so its line is a shadow.
+    &:is(:hover, :active):not(:disabled, :focus-visible) {
+      box-shadow: 0 ($spacer * 0.125) 0 var(--bs-accent);
     }
   }
 
-  // Reset: secondary to Apply — the darker subtle token (#404456, AA ~9.6:1),
-  // NOT the design's failing light gray. Hover/focus lifts it to navy with the
-  // same underline cue as Apply.
   [id*="edit-reset"],
   input[name="reset"] {
-    transition:
-      color 0.15s ease-in-out,
-      text-decoration-color 0.15s ease-in-out;
-    color: $subtle-text; // dark-subtle-text #404456 — visually secondary, AA-passing.
-    text-decoration: none;
-    text-transform: uppercase; // Design renders Reset uppercase.
-
-    &:hover,
-    &:focus {
-      color: var(--bs-dark); // Navy on hover/focus (AA ~19:1).
-      text-decoration: underline; // Same visible cue as Apply.
-    }
+    --bs-btn-color: #{$subtle-text};
+    --bs-btn-disabled-color: #{$subtle-text};
   }
 }
 
