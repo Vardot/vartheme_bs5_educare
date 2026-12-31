@@ -218,6 +218,11 @@
     svg {
       fill: var(--webshare-icon-color);
 
+      // A picture with a box behind its sign: the sign as large as the others.
+      &:has(> rect) {
+        scale: 1.25;
+      }
+
       rect {
         fill: transparent;
       }

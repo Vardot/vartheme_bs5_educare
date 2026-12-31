@@ -59,6 +59,7 @@
     z-index: 1;
     font-size: var(--arrow-size);
     line-height: 1;
+    -webkit-text-stroke: 0.03em;
     transform: rotate(-45deg);
     transition: transform var(--icon-transition-duration) var(--icon-transition-easing);
   }
