@@ -173,6 +173,14 @@ global-scripts:
     - core/jquery
     - core/once
 
+# "Reset" of a filter row waits for a filter.
+filter-reset:
+  js:
+    js/filter-reset.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Shows the result of a sent form: the first error, or the confirmation.
 form-result:
   js:

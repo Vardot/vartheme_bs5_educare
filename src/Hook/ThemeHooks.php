@@ -326,6 +326,7 @@ class ThemeHooks {
     // Load the exposed-filters SDC CSS only where a views exposed form renders.
     if ($form_id === 'views_exposed_form') {
       $form['#attached']['library'][] = 'core/components.vartheme_bs5_educare--views-exposed-filters';
+      $form['#attached']['library'][] = 'vartheme_bs5_educare/filter-reset';
     }
 
     // A new keyword or another date on the search page keeps the ticked filters.
