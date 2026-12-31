@@ -197,6 +197,7 @@ props:
         - pt-3
         - pt-4
         - pt-5
+        - pt-section
       default: pt-0
       examples:
         - pt-0
@@ -207,6 +208,7 @@ props:
         pt-3: Large
         pt-4: Extra large
         pt-5: XX-Large
+        pt-section: Section
     padding_block_end:
       type: string
       title: Padding bottom
@@ -218,6 +220,7 @@ props:
         - pb-3
         - pb-4
         - pb-5
+        - pb-section
       default: pb-0
       examples:
         - pb-0
@@ -228,6 +231,7 @@ props:
         pb-3: Large
         pb-4: Extra large
         pb-5: XX-Large
+        pb-section: Section
     padding_inline_start:
       type: string
       title: Padding start
@@ -281,6 +285,7 @@ props:
         - mt-3
         - mt-4
         - mt-5
+        - mt-section
       default: mt-0
       examples:
         - mt-0
@@ -291,6 +296,7 @@ props:
         mt-3: Large
         mt-4: Extra large
         mt-5: XX-Large
+        mt-section: Section
     margin_block_end:
       type: string
       title: Margin bottom
@@ -302,6 +308,7 @@ props:
         - mb-3
         - mb-4
         - mb-5
+        - mb-section
       default: mb-0
       examples:
         - mb-0
@@ -312,6 +319,7 @@ props:
         mb-3: Large
         mb-4: Extra large
         mb-5: XX-Large
+        mb-section: Section
     margin_inline_start:
       type: string
       title: Margin start

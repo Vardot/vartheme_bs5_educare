@@ -228,10 +228,13 @@ blockquote:not([class]) {
 
 // The title and the closing part of a section.
 .sdc-section__header {
-  margin-bottom: $spacer * 2.5;
+  margin-bottom: $spacer * 2;
 
-  @include media-breakpoint-down(md) {
-    margin-bottom: $spacer * 2;
+  // On phones, the buttons beside the title stand below it.
+  .justify-content-end {
+    @include media-breakpoint-down(md) {
+      justify-content: start !important;
+    }
   }
 }
 
@@ -239,8 +242,30 @@ blockquote:not([class]) {
   margin-top: $spacer * 2;
 }
 
-// The last text of a card ends at the edge of its content.
-.card-body > .rich-text:last-child > :last-child {
+// Between columns of the same height, a picture fills its column.
+.sdc-section__inner > .row.align-items-stretch > [class*="col"] > .image:only-child {
+  &,
+  > div,
+  picture {
+    display: block;
+    height: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// More space below the titles of a page and of its sections.
+:is(h1, h2):where(:not(.h3, .h4, .h5, .h6)) {
+  margin-bottom: $spacer;
+}
+
+// The last title or text of a block ends at the edge of its block.
+:is(.card-body, .sdc-group, .sdc-section__header, .sdc-section__header [class*="col"]) > .rich-text:last-child > :last-child,
+:is(.sdc-group, .sdc-section__header, .sdc-section__inner [class*="col"]) > :is(h1, h2):last-child {
   margin-bottom: 0;
 }
 

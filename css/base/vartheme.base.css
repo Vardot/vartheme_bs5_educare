@@ -257,12 +257,12 @@ blockquote:not([class]) > :last-child {
 }
 
 .sdc-section__header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 @media (max-width: 767.98px) {
-  .sdc-section__header {
-    margin-bottom: 2rem;
+  .sdc-section__header .justify-content-end {
+    justify-content: start !important;
   }
 }
 
@@ -270,7 +270,25 @@ blockquote:not([class]) > :last-child {
   margin-top: 2rem;
 }
 
-.card-body > .rich-text:last-child > :last-child {
+.sdc-section__inner > .row.align-items-stretch > [class*="col"] > .image:only-child,
+.sdc-section__inner > .row.align-items-stretch > [class*="col"] > .image:only-child > div,
+.sdc-section__inner > .row.align-items-stretch > [class*="col"] > .image:only-child picture {
+  display: block;
+  height: 100%;
+}
+
+.sdc-section__inner > .row.align-items-stretch > [class*="col"] > .image:only-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:is(h1, h2):where(:not(.h3, .h4, .h5, .h6)) {
+  margin-bottom: 1rem;
+}
+
+:is(.card-body, .sdc-group, .sdc-section__header, .sdc-section__header [class*="col"]) > .rich-text:last-child > :last-child,
+:is(.sdc-group, .sdc-section__header, .sdc-section__inner [class*="col"]) > :is(h1, h2):last-child {
   margin-bottom: 0;
 }
 
