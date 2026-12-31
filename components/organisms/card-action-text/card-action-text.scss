@@ -22,7 +22,7 @@
   }
 
   &__icon + * {
-    padding-inline-end: calc(var(--icon-size) + #{$spacer});
+    padding-inline-end: calc(var(--icon-size) + #{$spacer * 0.5});
   }
 
   > .card-body > :is(h2, h3, h4, h5, h6) + .rich-text {

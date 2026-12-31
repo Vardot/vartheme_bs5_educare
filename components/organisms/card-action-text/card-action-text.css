@@ -19,7 +19,7 @@
 }
 
 .card-action-text__icon + * {
-  padding-inline-end: calc(var(--icon-size) + 1rem);
+  padding-inline-end: calc(var(--icon-size) + 0.5rem);
 }
 
 .card-action-text > .card-body > :is(h2, h3, h4, h5, h6) + .rich-text {
