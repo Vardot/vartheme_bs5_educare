@@ -835,7 +835,6 @@ footer.footer {
       margin-block-end: 1.5rem;
       font-weight: 700;
       font-size: 1.25rem;
-      pointer-events: none;
 
       &::after {
         display: none;
@@ -1110,6 +1109,10 @@ footer.footer {
 .iti__selected-dial-code {
   order: 1;
   font-size: $input-font-size;
+}
+
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
 }
 
 .iti__arrow {

@@ -36,8 +36,9 @@
 {% set has_url = url is defined and url is not empty and url != 'No URL' %}
 {% set show_button = has_url and button_label_value != '' and button_variant_value != '' %}
 
-{# Logic: background color may carry a paired text utility (e.g. "bg-primary text-white"). #}
-{% set background_classes = background_color|split(' ') %}
+{# Logic: a colored background brings the text color that can be read on it. #}
+{% set is_colored = background_color ends with ' text-white' %}
+{% set background_classes = is_colored ? ['text-' ~ background_color|replace({' text-white': ''})] : [background_color] %}
 
 {# Logic: icon row horizontal alignment follows the text alignment. #}
 {% set icon_justify_map = {
@@ -65,7 +66,7 @@
 {# The heading level is an author choice so the card can sit at any depth
  # in the page outline; the visual size stays `h5` at every level. #}
 {% set heading_level = heading_level|default('h3') %}
-{% set description_classes = ['opacity-75'] %}
+{% set description_classes = [is_colored ? 'opacity-100' : 'opacity-75'] %}
 {% set button_wrapper_classes = ['mt-3'] %}
 
 {% set attributes = attributes.addClass(card_classes) %}
