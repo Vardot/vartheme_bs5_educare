@@ -12,4 +12,28 @@
     box-shadow: none !important;
     text-shadow: none !important;
   }
+
+  // Of no use on paper: menus, search, share links and the newsletter box.
+  .navbar,
+  .icon-toggle,
+  .webshare,
+  footer.footer nav,
+  footer.footer [class*="col-"]:has(> .btn) {
+    display: none !important;
+  }
+
+  // A box as high as its row would lie over the text of the next page.
+  .sdc-group.h-100,
+  .card.h-100 {
+    height: auto !important;
+  }
+
+  // Dark parts are printed white, with black text.
+  :root :is(.bg-dark, .text-bg-dark) {
+    &,
+    * {
+      color: #000 !important;
+      background: #fff !important;
+    }
+  }
 }

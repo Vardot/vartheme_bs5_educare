@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * One search result: content in its view mode, a Canvas page as the same card.
+ */
+#}
+{% if fields.title_1 is defined %}
+  {# A Canvas page has no view modes, so its card is made here. #}
+  {% set page = row._object.getEntity() %}
+  {% embed 'vartheme_bs5_educare:card-featured' with {
+    media_position: 'no-media',
+    show_action_icon: false,
+    stretched_link: true,
+    link_url: path('entity.canvas_page.canonical', { canvas_page: page.id() }),
+    page: page,
+  } only %}
+    {% block content %}
+      {{ include('vartheme_bs5_educare:subtitle', { subtitle_text: 'Page'|t ~ '' }, false) }}
+      {{ include('vartheme_bs5_educare:heading', { heading_text: page.label, level: 2, text_size: 'h4' }, false) }}
+      {% if page.description.value %}
+        {{ include('vartheme_bs5_educare:text', { text: page.description.value|e }, false) }}
+      {% endif %}
+    {% endblock %}
+  {% endembed %}
+{% else %}
+  {{ include('@views/views-view-fields.html.twig') }}
+{% endif %}

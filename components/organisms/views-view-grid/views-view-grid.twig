@@ -34,8 +34,8 @@
  #   concatenation) to avoid duplicate classes and data type conflicts.
  #}
 
-{# Variables: optional utility classes. #}
-{% set grid_utility_classes = grid_utility_classes ?? [] %}
+{# Variables: optional utility classes. Without a gap the rows would touch. #}
+{% set grid_utility_classes = grid_utility_classes|default(['gy-4']) %}
 {% set column_utility_classes = column_utility_classes ?? [] %}
 
 {# Logic: responsive column classes, only when set. #}

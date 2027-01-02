@@ -168,6 +168,14 @@
   list-style: none;
 }
 
+// Search rail: without filters below, a heading and the line after it stay hidden.
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)) {
+  &,
+  & + * {
+    display: none;
+  }
+}
+
 // The rail's Date Published form sits inside the rail, so it drops the form's own spacing.
 .block-views[class*="search-date-block"] .views-exposed-form {
   margin-bottom: 0;

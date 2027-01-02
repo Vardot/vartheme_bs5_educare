@@ -11,4 +11,23 @@
     box-shadow: none !important;
     text-shadow: none !important;
   }
+
+  .navbar,
+  .icon-toggle,
+  .webshare,
+  footer.footer nav,
+  footer.footer [class*="col-"]:has(> .btn) {
+    display: none !important;
+  }
+
+  .sdc-group.h-100,
+  .card.h-100 {
+    height: auto !important;
+  }
+
+  :root :is(.bg-dark, .text-bg-dark),
+  :root :is(.bg-dark, .text-bg-dark) * {
+    color: #000 !important;
+    background: #fff !important;
+  }
 }
