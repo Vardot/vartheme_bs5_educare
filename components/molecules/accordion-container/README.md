@@ -124,7 +124,7 @@ Use this component when you need a reusable accordion wrapper that can:
 
 ## Notes
 
-- The items are rendered before the container and do not receive its values. Give each item the container's `id` as `parent_id`, and its `color`, as in the examples. An always-open group needs no `parent_id`.
+- The items are rendered before the container and do not receive its values. Give each item the container's `color`, as in the examples. Items without a `parent_id` are bound to the container by `accordion-container.js`, unless the container or the item is `always_open`.
 - If no `id` is provided, an `accordion-*` ID is generated automatically.
 - When `always_open` is enabled, items are not given a `data-bs-parent`, so opening one does not close the others.
 - When the `accordion_content` slot is empty, a built-in two-item demo accordion is rendered for preview purposes.

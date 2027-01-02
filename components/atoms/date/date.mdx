@@ -35,5 +35,14 @@ import templateSource from './date.twig?raw';
 } only %}
 ```
 
+The start of an event:
+
+```twig
+{% include 'vartheme_bs5_educare:date' with {
+  timestamp: 1820167200,
+  format: 'j F, g:i A'
+} only %}
+```
+
 ## Source code
 <Source code={templateSource} />

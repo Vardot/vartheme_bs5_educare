@@ -9,6 +9,7 @@ Use this component when you need a machine-readable, accessible date that can:
 - render an ISO 8601 date (`YYYY-MM-DD`) inside a `<time datetime="...">` element
 - show the date as human-readable visible text (`d F, Y`, e.g. `31 January, 2025`)
 - default to today's date when no date is provided
+- show the day and time of a timestamp, such as the start of an event
 - apply a Bootstrap text color utility
 - optionally apply a Bootstrap font-size utility
 
@@ -23,6 +24,8 @@ Use this component when you need a machine-readable, accessible date that can:
 ### Content
 
 - `date`: ISO 8601 date string (`YYYY-MM-DD`); defaults to today's date. Uses `format: date` so Drupal Canvas maps it to a datetime field.
+- `timestamp`: UNIX timestamp, used in place of `date`. Bind a Smart Date field to it.
+- `format`: `d F, Y` (05 September, 2027) or `j F, g:i A` (5 September, 9:00 PM, the time on its own line); defaults to `d F, Y`
 
 ### Appearance
 
@@ -54,6 +57,15 @@ Use this component when you need a machine-readable, accessible date that can:
 } only %}
 ```
 
+The start of an event:
+
+```twig
+{% include 'vartheme_bs5_educare:date' with {
+  timestamp: 1820167200,
+  format: 'j F, g:i A'
+} only %}
+```
+
 Minimal usage (defaults to today's date and `text-body`):
 
 ```twig
@@ -65,3 +77,5 @@ Minimal usage (defaults to today's date and `text-body`):
 - The `datetime` attribute carries the raw ISO value while the visible text is formatted as `d F, Y`.
 - The base classes `vb-date` and `gap-2` are always applied; `text_color` and `size` are merged in only when set.
 - When `date` is empty, the template falls back to the current date.
+- A timestamp at midnight is a whole day: it shows without a time, as `d F, Y`.
+- Both formats are translatable, so a language can order day, month and time its own way.

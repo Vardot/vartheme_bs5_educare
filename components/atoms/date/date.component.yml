@@ -6,6 +6,7 @@ description: >
   Displays an ISO 8601 date (YYYY-MM-DD) using the semantic <time> element.
   The date is rendered as visible text content server-side.
   The "date" prop uses format: date so Drupal Canvas maps it to a datetime field.
+  Bind a Smart Date field, for example the time of an event, to "timestamp".
 
 props:
   type: object
@@ -15,6 +16,23 @@ props:
       format: date
       title: Date
       description: "ISO 8601 date string (YYYY-MM-DD). Defaults to today's date."
+    timestamp:
+      type: integer
+      title: Date and time (timestamp)
+      description: "UNIX timestamp, for example of a Smart Date field. Used in place of the date."
+    format:
+      type: string
+      title: Format
+      description: "How the date reads. The time stands on its own line, a whole day has none."
+      default: "d F, Y"
+      enum:
+        - "d F, Y"
+        - "j F, g:i A"
+      'meta:enum':
+        "d F, Y": "05 September, 2027"
+        "j F, g:i A": "5 September, 9:00 PM"
+      examples:
+        - "d F, Y"
     text_color:
       type: string
       title: Text color

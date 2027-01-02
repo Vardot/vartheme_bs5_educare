@@ -18,6 +18,21 @@
       control: 'text',
       defaultValue: '2026-01-15',
     },
+    timestamp: {
+      name: 'Date and time (timestamp)',
+      description: 'UNIX timestamp, for example of a Smart Date field. Used in place of the date.',
+      control: 'number',
+    },
+    format: {
+      name: 'Format',
+      description: 'How the date reads. The time stands on its own line, a whole day has none.',
+      control: 'select',
+      defaultValue: 'd F, Y',
+      options: {
+        "'05 September, 2027'": 'd F, Y',
+        "'5 September, 9:00 PM'": 'j F, g:i A',
+      },
+    },
     text_color: {
       name: 'Text color',
       description: 'Bootstrap text-color utility class applied to the date.',
@@ -57,6 +72,18 @@
   name: 'Default',
   args: {
     date: '2026-01-15',
+    text_color: 'text-body',
+    size: 'fs-5',
+  },
+} %}
+{{ include('vartheme_bs5_educare:date') }}
+{% endstory %}
+
+{% story DateTime with {
+  name: 'Date and time',
+  args: {
+    timestamp: 1820167200,
+    format: 'j F, g:i A',
     text_color: 'text-body',
     size: 'fs-5',
   },

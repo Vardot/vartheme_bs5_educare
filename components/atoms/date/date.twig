@@ -8,6 +8,9 @@
  *
  * Available properties:
  * - date: ISO 8601 date string for the datetime attribute (e.g. 2025-01-31). Defaults to today's date.
+ * - timestamp: UNIX timestamp, used in place of the date.
+ * - format: How the date reads. (d F, Y|j F, g:i A) Defaults to `d F, Y`. The
+ *           time stands on its own line.
  * - size: Font size class. (fs-1|fs-2|fs-3|fs-4|fs-5|fs-6) Defaults to none (inherits from context).
  * - text_color: Bootstrap text color utility class.
  *              (text-primary|text-secondary|text-success|text-danger|text-warning|
@@ -15,6 +18,7 @@
  *
  * Available attributes:
  * - attributes: HTML attributes for the time element.
+ * - clock_attributes: HTML attributes for the line with the time.
  *
  * Available slots:
  * - N/A
@@ -36,6 +40,8 @@
 
 {# Variables: scalar props with schema defaults. #}
 {% set date = date|default('now'|date('Y-m-d')) %}
+{% set timestamp = timestamp|default(null) %}
+{% set format = format|default('d F, Y') %}
 {% set text_color = text_color|default('text-body') %}
 
 {# Logic: optional utility classes, only when set. #}
@@ -50,11 +56,22 @@
   'gap-2',
 ]|merge(size_classes)|merge(weight_classes)|merge(text_color_classes) %}
 
+{% set stamp = timestamp ?: date|date('U') %}
 {% set attributes = attributes.addClass(classes) %}
-{% set attributes = attributes.setAttribute('datetime', date) %}
+{% set attributes = attributes.setAttribute('datetime', timestamp ? stamp|format_date('html_datetime') : date) %}
 
-{# Logic: the pattern is translatable so a language can reorder day and month. #}
-{% set date_format = 'd F, Y'|t({}, {'context': 'PHP date format'}) ~ '' %}
+{# Logic: a whole day starts at midnight and has no time to show. #}
+{% set has_time = format == 'j F, g:i A' and stamp|format_date('custom', 'His') != '000000' %}
+{% set clock_attributes = create_attribute().addClass(['d-block']) %}
+
+{# Logic: the patterns are translatable so a language can reorder day and month. #}
+{% set date_format = (has_time ? 'j F,'|t({}, {'context': 'PHP date format'}) : 'd F, Y'|t({}, {'context': 'PHP date format'})) ~ '' %}
+{% set time_format = 'g:i A'|t({}, {'context': 'PHP date format'}) ~ '' %}
 
 {# Print the HTML: format_date names the month in the interface language. #}
-<time{{ attributes }}>{{ date|date('U')|format_date('custom', date_format) }}</time>
+<time{{ attributes }}>
+  {{- stamp|format_date('custom', date_format) -}}
+  {%- if has_time %}
+    <span{{ clock_attributes }}>{{ stamp|format_date('custom', time_format) }}</span>
+  {%- endif -%}
+</time>

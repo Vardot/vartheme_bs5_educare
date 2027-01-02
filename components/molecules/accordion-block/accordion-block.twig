@@ -126,6 +126,9 @@
 }) %}
 {% if bound_parent and not allow_multiple %}
   {% set collapse_attributes = collapse_attributes.setAttribute('data-bs-parent', '#' ~ bound_parent) %}
+{% elseif always_open %}
+  {# An empty value keeps the container's script from binding this item. #}
+  {% set collapse_attributes = collapse_attributes.setAttribute('data-bs-parent', '') %}
 {% endif %}
 
 {% set body_attributes = create_attribute({

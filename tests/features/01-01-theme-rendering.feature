@@ -56,3 +56,23 @@ Feature: Educare theme - The site renders through the theme without errors
       And "i.bi:not([aria-hidden='true'], [aria-hidden='true'] *)" should have a count of 0
       And "a.bi" should be attached
       And "a.bi:not([aria-label])" should have a count of 0
+
+  @check @theme
+  Scenario: The figures keep their unit after they have counted up
+    Given I am an anonymous user
+     When I go to "/"
+      And I wait until the page is loaded
+      And I scroll to the element "[data-count-target='20k']"
+      And I wait for 3 seconds
+     Then "[data-count-target='20k']" should have text "20k"
+
+  @check @theme
+  Scenario: A question closes when another one opens
+    Given I am an anonymous user
+     When I go to "/admissions"
+      And I wait until the page is loaded
+      And I click the "What programs do you offer?" button
+     Then ".accordion-collapse.show" should have a count of 1 within 5 seconds
+     When I click the "What are the admission requirements?" button
+     Then ".accordion-button[aria-expanded='true']" should have a count of 1
+      And ".accordion-button[aria-expanded='true']" should contain text "What are the admission requirements?"

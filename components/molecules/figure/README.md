@@ -24,7 +24,7 @@ Use this component when you need to:
 
 ### Content
 
-- `number` (required): the number
+- `number` (required): the number, with its letters and signs, such as `20k`, `$75M` or `1,200`; only the digits count up
 - `suffix`: a character shown after the number; defaults to `+`
 - `description` (required): a short label below the number
 

@@ -4,9 +4,12 @@
  *
  * Progressive enhancement: the number is server-rendered as its final
  * value, so the component is fully usable without JS. When this behavior
- * runs, it resets the number to 0 and counts it up once the element
+ * runs, it counts the number up from 0 once the element
  * scrolls into view, unless the user prefers reduced motion — in which
  * case the final value is left untouched and nothing animates.
+ *
+ * The number is free text, such as `20k`, `$75M`, `1,200` or `4.8`: only
+ * its digits count, everything else stays as it is stored.
  *
  * Also skipped inside the Drupal Canvas editor surface: Canvas re-renders
  * components on every edit, and re-running a rAF loop + IntersectionObserver
@@ -17,6 +20,7 @@
  */
 ((Drupal, once) => {
   const COUNT_UP_DURATION = 1800;
+  const NUMBER = /\d+(?:[.,]\d+|\s\d{3})*/;
 
   const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 
@@ -36,13 +40,24 @@
       ),
     );
 
-  const animateCountUp = (el, target, duration) => {
+  // Writes a count in the format of the number: 5 of `4.8` is `0.5`.
+  const writeLike = (number, count) => {
+    const decimals = number.match(/[.,](\d{1,2}|\d{4,})$/)?.[1].length ?? 0;
+    const digits = [...String(count).padStart(decimals + 1, '0')];
+    return [...number].reduceRight((text, sign) => {
+      if (!digits.length) {
+        return text;
+      }
+      return (/\d/.test(sign) ? digits.pop() : sign) + text;
+    }, '');
+  };
+
+  const animateCountUp = (show, target, duration) => {
     const start = performance.now();
 
     const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const current = Math.round(easeOutCubic(progress) * target);
-      el.textContent = current.toLocaleString();
+      const progress = Math.min(Math.max(now - start, 0) / duration, 1);
+      show(Math.round(easeOutCubic(progress) * target));
       if (progress < 1) {
         window.requestAnimationFrame(tick);
       }
@@ -62,23 +77,32 @@
       }
 
       once('figure-count-up', '[data-count-target]', context).forEach((el) => {
-        const target = parseInt(el.getAttribute('data-count-target'), 10);
-        if (Number.isNaN(target)) {
+        const text = el.getAttribute('data-count-target');
+        const [number] = text.match(NUMBER) || [''];
+        const target = Number(number.replace(/\D/g, ''));
+        if (!target) {
           return;
         }
 
-        el.textContent = '0';
+        const show = (count) => {
+          el.textContent =
+            count < target
+              ? text.replace(number, writeLike(number, count))
+              : text;
+        };
 
+        // Out of view the stored number stays, for print and search engines.
         const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                animateCountUp(el, target, COUNT_UP_DURATION);
-                obs.unobserve(entry.target);
-              }
-            });
+          (entries) => {
+            const entry = entries[entries.length - 1];
+            if (entry.intersectionRatio >= 0.4) {
+              observer.disconnect();
+              animateCountUp(show, target, COUNT_UP_DURATION);
+            } else {
+              show(entry.isIntersecting ? 0 : target);
+            }
           },
-          { threshold: 0.4 },
+          { threshold: [0, 0.4] },
         );
 
         observer.observe(el);

@@ -249,11 +249,6 @@
     -webkit-appearance: none;
     appearance: none;
 
-    &.webshare--copied {
-      background: var(--webshare-copied-bg);
-      color: var(--webshare-copied-color);
-    }
-
     // Native share button glyph uses the same token as the platform icons.
     color: var(--webshare-icon-color);
 
@@ -275,6 +270,12 @@
 
       path { fill: var(--webshare-icon-color); }
     }
+  }
+
+  &__item > button.webshare--copied {
+    --webshare-icon-color: var(--webshare-copied-color);
+
+    background: var(--webshare-copied-bg);
   }
 
   &__native-icon {
