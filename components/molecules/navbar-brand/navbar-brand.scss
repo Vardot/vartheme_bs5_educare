@@ -1,7 +1,9 @@
 @import "../../defaults";   // Global component defaults.
 
 .brand-logo-image {
+  max-width: 100%;
   height: 2.25rem;
+  object-fit: contain;
 }
 
 // Keep the logo and the nav's hamburger toggler on the same row below the

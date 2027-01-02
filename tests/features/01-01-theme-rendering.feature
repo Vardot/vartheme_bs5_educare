@@ -67,6 +67,18 @@ Feature: Educare theme - The site renders through the theme without errors
      Then "[data-count-target='20k']" should have text "20k"
 
   @check @theme
+  Scenario: The large menu opens with the first click, and Escape gives the focus back
+    Given I am an anonymous user
+     When I go to "/research"
+      And I wait until the page is loaded
+      And I click on the element ".nav-link.is-active[data-mega-menu-toggle]"
+     Then ".nav-link.is-active[aria-expanded='true']" should be visible
+     When I press the key "Tab"
+     Then the focused element should match ".mega-menu__card"
+     When I press the key "Escape"
+     Then the focused element should match ".nav-link.is-active[aria-expanded='false']"
+
+  @check @theme
   Scenario: A question closes when another one opens
     Given I am an anonymous user
      When I go to "/admissions"

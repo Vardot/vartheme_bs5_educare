@@ -469,6 +469,27 @@ header[role="banner"] .navbar-toggler:focus:not(:focus-visible) {
   }
 }
 
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  header[role="banner"] .block:has(.navbar-nav > :nth-child(9)) {
+    flex: 1 0 auto;
+  }
+
+  header[role="banner"] .block:has(.navbar-nav > :nth-child(9)) .nav-menu {
+    flex-grow: 1;
+  }
+
+  header[role="banner"] .block:has(.navbar-nav > :nth-child(9)) .navbar-nav {
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  header[role="banner"] .block:has(> .navbar-brand) {
+    max-width: calc(100% - 5.5rem);
+  }
+}
+
 header[role="banner"] .block-language {
   margin-inline-start: auto;
 }

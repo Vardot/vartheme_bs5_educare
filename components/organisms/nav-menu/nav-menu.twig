@@ -72,9 +72,7 @@
 {% endif %}
 {% set list_attributes = list_attributes.addClass(list_classes) %}
 
-{# Logic: a single random seed shared by both passes below so each
- # expandable item's toggle and its mega menu panel derive the same id
- # independently, without needing a cross-loop lookup map. #}
+{# Logic: a random seed for the ids of this menu's panels. #}
 {% set nav_menu_uid = random(1000000) %}
 
 {# Print the HTML. #}
@@ -144,24 +142,18 @@
                 </li>
               {% endfor %}
             </ul>
+            {# Children arrive keyed by plugin id; mega-menu wants a list. #}
+            {% set mega_menu_items = [] %}
+            {% for child in item.below %}
+              {% set mega_menu_items = mega_menu_items|merge([child]) %}
+            {% endfor %}
+            {{ include('vartheme_bs5_educare:mega-menu', {
+              items: mega_menu_items,
+              panel_id: panel_id,
+            }, with_context: false) }}
           {% endif %}
         </li>
       {% endfor %}
     </ul>
-
-    {% for item in items %}
-      {% if item.is_expanded and item.below %}
-        {% set panel_id = 'mega-menu-' ~ nav_menu_uid ~ '-' ~ loop.index0 %}
-        {# Children arrive keyed by plugin id; mega-menu wants a list. #}
-        {% set mega_menu_items = [] %}
-        {% for child in item.below %}
-          {% set mega_menu_items = mega_menu_items|merge([child]) %}
-        {% endfor %}
-        {{ include('vartheme_bs5_educare:mega-menu', {
-          items: mega_menu_items,
-          panel_id: panel_id,
-        }, with_context: false) }}
-      {% endif %}
-    {% endfor %}
   </div>
 {% endif %}

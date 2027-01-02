@@ -454,6 +454,29 @@ header[role="banner"] .navbar-toggler {
   }
 }
 
+// Nine links and more share the room there is, so the header keeps one row.
+@include media-breakpoint-only(xl) {
+  header[role="banner"] .block:has(.navbar-nav > :nth-child(9)) {
+    flex: 1 0 auto;
+
+    .nav-menu {
+      flex-grow: 1;
+    }
+
+    .navbar-nav {
+      gap: 0;
+      justify-content: space-between;
+    }
+  }
+}
+
+// Below xl the logo leaves room for the search and the menu button.
+@include media-breakpoint-down(xl) {
+  header[role="banner"] .block:has(> .navbar-brand) {
+    max-width: calc(100% - #{$spacer * 5.5});
+  }
+}
+
 // A language switcher in the header row stands at the end of its line: the same
 // line where there is room, the next one where the menu leaves none.
 header[role="banner"] .block-language {

@@ -45,6 +45,14 @@
   opacity: 1;
 }
 
+:root .mega-menu .mega-menu__card:focus-visible {
+  outline-color: transparent;
+  outline-offset: -0.125rem;
+  box-shadow:
+    inset 0 0 0 0.125rem var(--vartheme-focus-outer-color),
+    inset 0 0 0 0.25rem var(--vartheme-focus-inner-color);
+}
+
 .mega-menu__title {
   min-height: 3em;
   margin: 0;

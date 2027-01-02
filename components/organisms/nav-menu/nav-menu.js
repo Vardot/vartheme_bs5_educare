@@ -10,7 +10,8 @@
  * requires JS to open.
  *
  * Only one mega menu panel is open at a time. Closing happens on: toggling
- * an already-open item, clicking outside the nav menu, pressing Escape, or
+ * an already-open item, clicking or moving the focus outside the nav menu,
+ * pressing Escape (the focus goes back to the item), or
  * scrolling/resizing (panels are `position: fixed` so they can span the
  * full viewport width regardless of where the nav sits horizontally in the
  * header — see nav-menu.scss — which means their `top` offset has to be
@@ -97,7 +98,6 @@
         const closeAll = () => {
           isOpen = false;
           toggles.forEach((toggle) => {
-            toggle.classList.remove('is-active');
             toggle.setAttribute('aria-expanded', 'false');
 
             const panel = document.getElementById(
@@ -123,7 +123,6 @@
           }
           const opening = list.hidden;
           list.hidden = !opening;
-          toggle.classList.toggle('is-active', opening);
           toggle.setAttribute('aria-expanded', String(opening));
         };
 
@@ -136,10 +135,10 @@
               return;
             }
 
-            const wasActive = toggle.classList.contains('is-active');
+            const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
             closeAll();
 
-            if (wasActive) {
+            if (wasOpen) {
               return;
             }
 
@@ -151,7 +150,6 @@
             }
 
             isOpen = true;
-            toggle.classList.add('is-active');
             toggle.setAttribute('aria-expanded', 'true');
             positionPanel(panel);
             panel.hidden = false;
@@ -166,8 +164,16 @@
           }
         });
 
+        navMenu.addEventListener('focusout', (event) => {
+          const next = event.relatedTarget;
+          if (isOpen && next && !navMenu.contains(next)) {
+            closeAll();
+          }
+        });
+
         document.addEventListener('keydown', (event) => {
           if (isOpen && event.key === 'Escape') {
+            navMenu.querySelector('[aria-expanded="true"]').focus();
             closeAll();
           }
         });

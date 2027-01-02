@@ -19,7 +19,7 @@
   }
 
   // Accent underline: grows in from the center on hover/focus, and stays
-  // shown while the item's mega menu is open (is-active, set by nav-menu.js).
+  // shown on the current page and while the item's mega menu is open.
   .nav-link__underline {
     position: absolute;
     left: 50%;
@@ -33,11 +33,12 @@
   }
 
   .nav-link:hover .nav-link__underline,
-  .nav-link.is-active .nav-link__underline {
+  .nav-link.is-active .nav-link__underline,
+  .nav-link[aria-expanded="true"] .nav-link__underline {
     transform: translateX(-50%) scaleX(1);
   }
 
-  // Chevron rotates 180deg while the mega menu is open (is-active).
+  // Chevron rotates 180deg while the mega menu is open.
   .nav-link__chevron {
     display: inline-flex;
     align-items: center;
@@ -54,13 +55,14 @@
     }
   }
 
-  .nav-link.is-active .nav-link__chevron {
+  .nav-link[aria-expanded="true"] .nav-link__chevron {
     transform: rotate(180deg);
   }
 
   // From xl up the line of an open item and of the current page is dark.
   @include media-breakpoint-up(xl) {
-    .nav-link.is-active .nav-link__underline {
+    .nav-link.is-active .nav-link__underline,
+    .nav-link[aria-expanded="true"] .nav-link__underline {
       background: $dark-border;
     }
   }
@@ -167,7 +169,7 @@ header[role="banner"] .nav-menu .nav-link::before {
       background: var(--bs-body-color);
     }
 
-    .nav-link.is-active:not(:hover) .nav-link__underline {
+    .nav-link[aria-expanded="true"]:not(:hover) .nav-link__underline {
       transform: translateX(-50%) scaleX(0);
     }
 
